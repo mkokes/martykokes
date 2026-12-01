@@ -501,6 +501,10 @@ p.ant-typography {
   margin-top: 8px;
 }
 
+.now-card + .now-card {
+  margin-top: 24px;
+}
+
 /* Project page */
 
 .back-link {
