@@ -501,7 +501,8 @@ p.ant-typography {
   margin-top: 8px;
 }
 
-.now-card + .now-card {
+.now-card + .now-card,
+.section > div:has(> .now-card) + div:has(> .now-card) {
   margin-top: 24px;
 }
 
