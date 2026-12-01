@@ -6,7 +6,7 @@ export const aboutIntro = [
 export interface WhatIDo {
   title: string;
   description: string;
-  icon: "code" | "mobile" | "tool" | "api";
+  icon: "code" | "mobile" | "tool" | "api" | "robot";
 }
 
 export const whatIDo: WhatIDo[] = [
@@ -19,6 +19,12 @@ export const whatIDo: WhatIDo[] = [
     title: "Mobile apps",
     description: "Cross-platform apps with React Native, Expo and Ionic.",
     icon: "mobile",
+  },
+  {
+    title: "AI & agentic systems",
+    description:
+      "Autonomous agent runtimes (Hermes Agent, OpenCode, Claude Code), local model inference with Ollama, and AI-accelerated workflows with Augment and Google AI Studio.",
+    icon: "robot",
   },
   {
     title: "Shared libraries & tooling",

@@ -1,4 +1,14 @@
 export const skills: Record<string, string[]> = {
+  "AI & agentic tooling": [
+    "Hermes Agent",
+    "OpenCode",
+    "Claude Code",
+    "Augment AI",
+    "Google AI Studio",
+    "Ollama (Local LLMs)",
+    "Agent tool use & MCP",
+    "Structured prompts & schemas",
+  ],
   "Front end": [
     "TypeScript",
     "JavaScript",

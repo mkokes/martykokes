@@ -1,5 +1,11 @@
 import { Card, Typography } from "antd";
-import { ApiOutlined, CodeOutlined, MobileOutlined, ToolOutlined } from "@ant-design/icons";
+import {
+  ApiOutlined,
+  CodeOutlined,
+  MobileOutlined,
+  RobotOutlined,
+  ToolOutlined,
+} from "@ant-design/icons";
 import type { ReactNode } from "react";
 import { aboutIntro, whatIDo, type WhatIDo } from "../data/about";
 import Skills from "../components/Skills";
@@ -11,6 +17,7 @@ import InteractiveCard from "../components/InteractiveCard";
 const icons: Record<WhatIDo["icon"], ReactNode> = {
   code: <CodeOutlined />,
   mobile: <MobileOutlined />,
+  robot: <RobotOutlined />,
   tool: <ToolOutlined />,
   api: <ApiOutlined />,
 };
