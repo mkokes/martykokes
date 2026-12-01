@@ -30,7 +30,8 @@ export interface NowProject {
   name: string;
   status: string;
   tagline: string;
-  url: string;
+  url?: string;
+  icon?: "cloud" | "mobile";
   story: string[];
   tech: string[];
   done: string[];
@@ -67,7 +68,7 @@ export const projects: Project[] = [
     slug: "segmentor",
     name: "Segmentor",
     blurb:
-      "A studio for designing segmented and stave woodturned bowls and vases. Sculpt a vessel profile with Bezier curves, preview the glue-up and turned shape in 3D, check wall clearances, and print kerf-accurate cut sheets and 1:1 shop templates offline.",
+      "A studio for designing segmented and stave woodturned bowls and vases. Sculpt a vessel profile with Bezier curves, paint feature-ring patterns, preview the glue-up and turned shape in 3D, check wall clearances, and print kerf-accurate cut sheets and 1:1 shop templates offline.",
     tech: ["React", "TypeScript", "Three.js", "Vite", "PWA"],
     url: "https://segmentor.wouldbymarty.com",
     repo: "https://github.com/mkokes/segmentor",
@@ -109,7 +110,7 @@ export const projects: Project[] = [
     blurb:
       "Printable fretboard templates for the guitars and ukuleles I build. Pick an instrument and scale length and it lays out every fret slot at true 1:1 scale, with bridge compensation for your string gauges. Works offline once installed.",
     tech: ["React", "TypeScript", "Tailwind CSS", "DaisyUI", "SVG", "PWA"],
-    url: "https://mkokes.github.io/Fretomaton/",
+    url: "https://fretamaton.wouldbymarty.com/",
     repo: "https://github.com/mkokes/Fretomaton",
     image: fretomaton,
   },
@@ -119,7 +120,7 @@ export const projects: Project[] = [
     blurb:
       "A planner for my hexagon-tile tabletops. Set the table size, tile size and gap, and it works out how many hexagons to cut and how much epoxy to pour, with a live woodgrain preview of the layout.",
     tech: ["React", "TypeScript", "Ant Design", "SVG", "Vite"],
-    url: "https://mkokes.github.io/hexcalculator/",
+    url: "https://hexcalculator.wouldbymarty.com/",
     repo: "https://github.com/mkokes/hexcalculator",
     image: hexcalculator,
   },
@@ -155,39 +156,71 @@ export const projects: Project[] = [
   },
 ];
 
-export const now: NowProject = {
-  name: "ReceiptVault",
-  status: "Live",
-  tagline: "Snap a paper receipt, get a searchable archive.",
-  url: "https://receiptvault.martykokes.com",
-  story: [
-    "ReceiptVault is a phone-first app for our household. Take a photo of a receipt (or several for a long one), and Amazon Textract pulls out the store, date, totals and line items into one shared archive we can search by store, date or amount.",
-    "Really it's my excuse to build a real serverless AWS stack from end to end, on a budget of under $15 a month. The database pauses when nobody's using it, nothing sits in a VPC, and every piece is defined in Terraform.",
-  ],
-  tech: [
-    "AWS Lambda",
-    "API Gateway",
-    "Textract",
-    "Aurora Serverless v2",
-    "Cognito",
-    "S3 + CloudFront",
-    "Terraform",
-    "React",
-    "TypeScript",
-    "Vite",
-    "PWA",
-  ],
-  done: [
-    "Spec and data model",
-    "API and Textract worker",
-    "Terraform for the whole stack",
-    "Offline-friendly PWA front end",
-    "First deploy to AWS",
-  ],
-  next: ["End-to-end household testing"],
-  repos: [
-    { label: "API", url: "https://github.com/mkokes/receiptvault-api" },
-    { label: "Infrastructure", url: "https://github.com/mkokes/receiptvault-infra" },
-    { label: "Web", url: "https://github.com/mkokes/receiptvault-web" },
-  ],
-};
+export const now: NowProject[] = [
+  {
+    name: "ReceiptVault",
+    status: "Live",
+    tagline: "Snap a paper receipt, get a searchable archive.",
+    url: "https://receiptvault.martykokes.com",
+    icon: "cloud",
+    story: [
+      "ReceiptVault is a phone-first app for our household. Take a photo of a receipt (or several for a long one), and Amazon Textract pulls out the store, date, totals and line items into one shared archive we can search by store, date or amount.",
+      "Really it's my excuse to build a real serverless AWS stack from end to end, on a budget of under $15 a month. The database pauses when nobody's using it, nothing sits in a VPC, and every piece is defined in Terraform.",
+    ],
+    tech: [
+      "AWS Lambda",
+      "API Gateway",
+      "Textract",
+      "Aurora Serverless v2",
+      "Cognito",
+      "S3 + CloudFront",
+      "Terraform",
+      "React",
+      "TypeScript",
+      "Vite",
+      "PWA",
+    ],
+    done: [
+      "Spec and data model",
+      "API and Textract worker",
+      "Terraform for the whole stack",
+      "Offline-friendly PWA front end",
+      "First deploy to AWS",
+    ],
+    next: ["End-to-end household testing"],
+    repos: [
+      { label: "API", url: "https://github.com/mkokes/receiptvault-api" },
+      { label: "Infrastructure", url: "https://github.com/mkokes/receiptvault-infra" },
+      { label: "Web", url: "https://github.com/mkokes/receiptvault-web" },
+    ],
+  },
+  {
+    name: "Hermitic",
+    status: "Active",
+    tagline: "Native Android client for talking to a self-hosted Hermes agent.",
+    icon: "mobile",
+    story: [
+      "Hermitic is a native Android app for communicating remotely and securely with a self-hosted Hermes Agent instance over HTTPS, routed through a Cloudflare Tunnel with Cloudflare Access service tokens or mTLS client certificates.",
+      "Secrets stay in the Android Keystore behind biometric lock, conversations cache locally in Room, and live runs stream over SSE with automatic drop recovery and inline tool-approval cards.",
+    ],
+    tech: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Material 3",
+      "Room",
+      "OkHttp",
+      "SSE",
+      "Hilt",
+      "Android Keystore",
+    ],
+    done: [
+      "Hardware-backed credential vault & biometric lock",
+      "REST client, diagnostics & Room session cache",
+      "SSE streaming with drop reconciliation",
+      "Tool timeline & inline Approve/Deny/Clarify cards",
+      "End-to-end integration tests & release hardening",
+    ],
+    next: ["APK distribution and daily-driver polish"],
+    repos: [{ label: "Android", url: "https://github.com/mkokes/hermitic" }],
+  },
+];
