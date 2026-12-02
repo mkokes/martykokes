@@ -1,6 +1,7 @@
 import { Card, Typography } from "antd";
 import {
   ApiOutlined,
+  CloudServerOutlined,
   CodeOutlined,
   MobileOutlined,
   RobotOutlined,
@@ -19,6 +20,7 @@ const icons: Record<WhatIDo["icon"], ReactNode> = {
   mobile: <MobileOutlined />,
   robot: <RobotOutlined />,
   tool: <ToolOutlined />,
+  cloud: <CloudServerOutlined />,
   api: <ApiOutlined />,
 };
 

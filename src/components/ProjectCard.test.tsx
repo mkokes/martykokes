@@ -48,6 +48,20 @@ describe("ProjectCard", () => {
     }
   });
 
+  it.each([
+    ["only a live site", { repo: undefined }, [/Visit site/], [/GitHub/]],
+    ["only a repo", { url: undefined }, [/GitHub/], [/Visit site/]],
+    ["no public links", { url: undefined, repo: undefined }, [], [/Visit site/, /GitHub/]],
+  ])("shows just the links it has: %s", (_, overrides, shown, hidden) => {
+    render(
+      <MemoryRouter>
+        <ProjectCard project={{ ...project, ...overrides }} from="projects" />
+      </MemoryRouter>,
+    );
+    for (const name of shown) expect(screen.getByRole("link", { name })).toBeInTheDocument();
+    for (const name of hidden) expect(screen.queryByRole("link", { name })).not.toBeInTheDocument();
+  });
+
   it("links its title to the project's page, saying which page it came from", async () => {
     function Where() {
       const { pathname, state } = useLocation();

@@ -52,31 +52,37 @@ export default function ProjectDetail() {
           <motion.div variants={fadeUp}>
             <Pills items={p.tech} label={`${p.name} tech`} />
           </motion.div>
-          <motion.div variants={fadeUp}>
-            <Space wrap className="project-detail-actions">
-              <Button
-                type="primary"
-                size="large"
-                shape="round"
-                icon={<ExportOutlined />}
-                href={p.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Visit site
-              </Button>
-              <Button
-                size="large"
-                shape="round"
-                icon={<GithubOutlined />}
-                href={p.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub
-              </Button>
-            </Space>
-          </motion.div>
+          {(p.url || p.repo) && (
+            <motion.div variants={fadeUp}>
+              <Space wrap className="project-detail-actions">
+                {p.url && (
+                  <Button
+                    type="primary"
+                    size="large"
+                    shape="round"
+                    icon={<ExportOutlined />}
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit site
+                  </Button>
+                )}
+                {p.repo && (
+                  <Button
+                    size="large"
+                    shape="round"
+                    icon={<GithubOutlined />}
+                    href={p.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </Button>
+                )}
+              </Space>
+            </motion.div>
+          )}
         </motion.div>
       </motion.article>
     </>

@@ -33,6 +33,17 @@ describe("ProjectDetail", () => {
     expect(screen.getByRole("heading", { level: 1, name: project.name })).toBeInTheDocument();
   });
 
+  it("leaves out the site and repo buttons for a project with no public links", () => {
+    const privateProject = projects.find((p) => !p.url && !p.repo);
+    expect(privateProject).toBeDefined();
+    renderAt(`/projects/${privateProject!.slug}`);
+    expect(
+      screen.getByRole("heading", { level: 1, name: privateProject!.name }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Visit site/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /GitHub/ })).not.toBeInTheDocument();
+  });
+
   it("shows the not-found page for an unknown project", () => {
     renderAt("/projects/nope");
     expect(screen.getByText("Page not found")).toBeInTheDocument();

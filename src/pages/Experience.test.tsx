@@ -22,7 +22,7 @@ describe("Experience page", () => {
   it("shows the current role as present", () => {
     render(<ExperiencePage />);
     expect(screen.getByText("July 2021 – Present")).toBeInTheDocument();
-    expect(screen.getByText("2015 – July 2021")).toBeInTheDocument();
+    expect(screen.getByText("November 2015 – July 2021")).toBeInTheDocument();
   });
 
   it("lists education", () => {
