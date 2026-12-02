@@ -76,14 +76,20 @@ export default function ProjectCard({ project: p, from }: Props) {
           </Typography.Title>
           <Typography.Paragraph>{p.blurb}</Typography.Paragraph>
           <Pills items={p.tech} label={`${p.name} tech`} />
-          <Space size="large" className="project-links">
-            <a href={p.url} target="_blank" rel="noopener noreferrer">
-              <ExportOutlined /> Visit site
-            </a>
-            <a href={p.repo} target="_blank" rel="noopener noreferrer">
-              <GithubOutlined /> GitHub
-            </a>
-          </Space>
+          {(p.url || p.repo) && (
+            <Space size="large" className="project-links">
+              {p.url && (
+                <a href={p.url} target="_blank" rel="noopener noreferrer">
+                  <ExportOutlined /> Visit site
+                </a>
+              )}
+              {p.repo && (
+                <a href={p.repo} target="_blank" rel="noopener noreferrer">
+                  <GithubOutlined /> GitHub
+                </a>
+              )}
+            </Space>
+          )}
         </Card>
       </InteractiveCard>
     </motion.div>

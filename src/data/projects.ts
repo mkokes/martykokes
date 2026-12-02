@@ -1,4 +1,5 @@
 import casserollers from "../assets/projects/casserollers.webp";
+import dflResolutions from "../assets/projects/dfl-resolutions.webp";
 import fretomaton from "../assets/projects/fretomaton.webp";
 import hexcalculator from "../assets/projects/hexcalculator.webp";
 import marriage from "../assets/projects/marriage.webp";
@@ -16,8 +17,10 @@ export interface Project {
   name: string;
   blurb: string;
   tech: string[];
-  url: string;
-  repo: string;
+  /** Live site. Omit when there's nothing public to visit. */
+  url?: string;
+  /** Source repo. Omit when the repo is private. */
+  repo?: string;
   image: string;
 }
 
@@ -73,6 +76,14 @@ export const projects: Project[] = [
     url: "https://segmentor.wouldbymarty.com",
     repo: "https://github.com/mkokes/segmentor",
     image: segmentor,
+  },
+  {
+    slug: "dfl-resolutions",
+    name: "DFL Resolutions",
+    blurb:
+      "A helper I built while volunteering for the DFL caucus. Upload photos or scans of handwritten resolution proposals, and Google Cloud Vision reads them. Reviewers correct the OCR draft side by side with the scan, then sort, edit and consolidate resolutions by category and export them to CSV. Every edit is versioned.",
+    tech: ["React", "TypeScript", "TanStack Query", "Express", "PostgreSQL", "Google Cloud Vision"],
+    image: dflResolutions,
   },
   {
     slug: "tours",
