@@ -2,8 +2,8 @@ import { Card, Typography } from "antd";
 import Section from "../components/Section";
 import CardGrid from "../components/CardGrid";
 import InteractiveCard from "../components/InteractiveCard";
+import WorkflowDiagram from "../components/WorkflowDiagram";
 import { crew, decisions, gates, stages, workflowIntro, workflowOutro } from "../data/workflow";
-import workflowDiagram from "../assets/workflow/agentic-workflow.png";
 
 export default function Workflow() {
   return (
@@ -28,7 +28,9 @@ export default function Workflow() {
             <InteractiveCard>
               <Card className="soft-card lift" style={{ height: "100%" }}>
                 <Card.Meta
-                  avatar={<span className="icon-badge">{m.name.charAt(0)}</span>}
+                  avatar={
+                    <img className="crew-avatar" src={m.avatar} alt="" width={44} height={44} />
+                  }
                   title={
                     <>
                       {m.name}
@@ -56,10 +58,7 @@ export default function Workflow() {
           The pipeline
         </Typography.Title>
         <figure className="workflow-figure">
-          <img
-            src={workflowDiagram}
-            alt="Swimlane diagram of the agent pipeline: seven agents across eight stages, with rework arrows returning to the implementer"
-          />
+          <WorkflowDiagram />
           <figcaption>
             One ticket's full journey. Dashed arrows are rework: a rejected plan returns to the
             planner, and QA defects and audit findings return to the implementer.

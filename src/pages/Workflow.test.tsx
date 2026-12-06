@@ -27,8 +27,8 @@ describe("Workflow", () => {
   it("shows the pipeline diagram and every stage", () => {
     render(<Workflow />);
     const section = screen.getByRole("region", { name: "The pipeline" });
-    const img = within(section).getByRole("img");
-    expect(img).toHaveAttribute("alt", expect.stringContaining("Swimlane diagram"));
+    const diagram = within(section).getByRole("img");
+    expect(diagram).toHaveAttribute("aria-label", expect.stringContaining("Swimlane diagram"));
     const steps = within(section).getAllByRole("listitem");
     expect(steps).toHaveLength(stages.length);
     for (const s of stages) {

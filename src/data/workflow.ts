@@ -4,6 +4,14 @@
  * the show-and-tell tour for the site.
  */
 
+import codyAvatar from "../assets/workflow/avatars/cody.webp";
+import hermesAvatar from "../assets/workflow/avatars/hermes.webp";
+import mantisAvatar from "../assets/workflow/avatars/mantis.webp";
+import picassoAvatar from "../assets/workflow/avatars/picasso.webp";
+import revAvatar from "../assets/workflow/avatars/rev.webp";
+import rubberDuckyAvatar from "../assets/workflow/avatars/rubber-ducky.webp";
+import sideshowAvatar from "../assets/workflow/avatars/sideshow.webp";
+
 export const workflowIntro = [
   "My day-to-day looks different from most frontend engineers': I ship with a persistent crew of AI agents. Each one has a name, a defined role, its own memory of our projects, and a model chosen for the job it does — not one big model doing everything badly.",
   "I talk to one of them, on my phone or Slack. It routes the work. Specs get written, designs get contracted, code gets built, tested, audited and merged — and two decisions stay mine no matter what.",
@@ -14,6 +22,8 @@ export interface CrewMember {
   name: string;
   role: string;
   model: string;
+  /** 256px rounded webp. Decorative — the name beside it carries the meaning. */
+  avatar: string;
   description: string;
 }
 
@@ -22,6 +32,7 @@ export const crew: CrewMember[] = [
     name: "Hermes",
     role: "Orchestrator",
     model: "DeepSeek V4.1 Flash",
+    avatar: hermesAvatar,
     description:
       "The front door. Takes requests from my phone or Slack, restates the ask, routes the work, owns the board and the wiki.",
   },
@@ -29,6 +40,7 @@ export const crew: CrewMember[] = [
     name: "Rubber Ducky",
     role: "Planner",
     model: "Gemini 4 Neon",
+    avatar: rubberDuckyAvatar,
     description:
       "Turns a half-formed idea into a spec and a sliced backlog, and argues with me until the scope is sharp.",
   },
@@ -36,6 +48,7 @@ export const crew: CrewMember[] = [
     name: "Picasso",
     role: "Design",
     model: "Gemini 3.8 Flash",
+    avatar: picassoAvatar,
     description:
       "Turns specs into a contract Cody can build without inventing: UI states, design tokens, accessibility roles.",
   },
@@ -43,6 +56,7 @@ export const crew: CrewMember[] = [
     name: "Cody",
     role: "Implementer",
     model: "Gemini 4 Hydrogen",
+    avatar: codyAvatar,
     description:
       "Writes the code and the tests, opens the pull request, and hands off with proof it runs.",
   },
@@ -50,6 +64,7 @@ export const crew: CrewMember[] = [
     name: "Mantis",
     role: "QA",
     model: "GLM 5.3",
+    avatar: mantisAvatar,
     description:
       "Tries to break it on a real preview before I ever look: flows, keyboard paths, console and network sweeps.",
   },
@@ -57,6 +72,7 @@ export const crew: CrewMember[] = [
     name: "Rev",
     role: "Auditor",
     model: "DeepSeek V4 Pro",
+    avatar: revAvatar,
     description:
       "Reviews the diff like a hostile senior engineer — and runs a different model family than Cody on purpose.",
   },
@@ -64,6 +80,7 @@ export const crew: CrewMember[] = [
     name: "Sideshow",
     role: "Offload",
     model: "Qwen 3.5 9B, local",
+    avatar: sideshowAvatar,
     description:
       "The intern: cron jobs, summaries, formatting. Runs on my GPU, so it costs nothing.",
   },
@@ -174,4 +191,58 @@ export const decisions: Decision[] = [
 export const workflowOutro = [
   "This crew broke on its first real day: a provider's spend cap tripped mid-session and the fallback was pointed at a route with no credentials, so the turn died after three retries. The fix was one line per agent — and the failure mode now lives in the runbook next to the fix.",
   "That's the loop I actually like. The agents ship the features; when they break something, the postmortem is written before the next ticket starts.",
+];
+
+/** One lane of the pipeline diagram: the owner, its avatar, and the steps it owns. */
+export type DiagramLane =
+  | { id: string; name: string; avatar: string; human?: false }
+  | { id: string; name: string; human: true };
+
+export const diagramLanes: DiagramLane[] = [
+  { id: "hermes", name: "Hermes", avatar: hermesAvatar },
+  { id: "ducky", name: "Rubber Ducky", avatar: rubberDuckyAvatar },
+  { id: "marty", name: "Marty", human: true },
+  { id: "picasso", name: "Picasso", avatar: picassoAvatar },
+  { id: "cody", name: "Cody", avatar: codyAvatar },
+  { id: "mantis", name: "Mantis", avatar: mantisAvatar },
+  { id: "rev", name: "Rev", avatar: revAvatar },
+];
+
+export interface DiagramNode {
+  id: string;
+  /** Id of the lane the node sits in. */
+  lane: string;
+  title: string;
+  sub: string;
+  /** Left offset in px inside the lane track, on the diagram's fixed canvas. */
+  left: number;
+  /** Human gates are filled lime rather than white. */
+  human?: boolean;
+}
+
+export const diagramNodes: DiagramNode[] = [
+  { id: "intake", lane: "hermes", title: "Intake", sub: "restate · route", left: 14 },
+  { id: "close", lane: "hermes", title: "Close", sub: "merge · done", left: 790 },
+  { id: "spec", lane: "ducky", title: "Spec", sub: "gap analysis", left: 172 },
+  { id: "plan", lane: "ducky", title: "Plan", sub: "tickets · gates", left: 320 },
+  {
+    id: "appPlan",
+    lane: "marty",
+    title: "Approves plan",
+    sub: "no writes yet",
+    left: 320,
+    human: true,
+  },
+  {
+    id: "appMerge",
+    lane: "marty",
+    title: "Approves merge",
+    sub: "after audit",
+    left: 790,
+    human: true,
+  },
+  { id: "design", lane: "picasso", title: "Design", sub: "tokens · states", left: 468 },
+  { id: "build", lane: "cody", title: "Build", sub: "tests · PR", left: 616 },
+  { id: "qa", lane: "mantis", title: "QA", sub: "preview run", left: 750 },
+  { id: "audit", lane: "rev", title: "Audit", sub: "diff audit", left: 675 },
 ];

@@ -746,17 +746,203 @@ p.ant-typography {
   letter-spacing: 0.08em;
 }
 
+.crew-avatar {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+
 .workflow-figure {
   margin: 16px 0 24px;
 }
 
-.workflow-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
+/* Swimlane diagram. The SVG scales to the figure's width over a fixed 1120x672 user-unit
+   canvas, so the connectors never need measuring. The palette follows <html data-theme>:
+   light paper in light mode, the dark board in dark mode. */
+.workflow-diagram {
+  --wd-canvas: #ffffff;
+  --wd-grid: rgba(36, 36, 36, 0.07);
+  --wd-rule: rgba(36, 36, 36, 0.16);
+  --wd-lane-bg: #e8e9ec;
+  --wd-lane-ink: #2b2d31;
+  --wd-lane-sep: #c8cbd0;
+  --wd-node-bg: #ffffff;
+  --wd-node-border: #18191b;
+  --wd-node-ink: #111214;
+  --wd-node-sub: #3e4147;
+  --wd-human-bg: var(--color-primary);
+  --wd-human-ink: #18191b;
+  --wd-edge: #242424;
+  --wd-edge-rework: #6e6e6e;
+  --wd-legend-ink: #5b5b5b;
+}
+
+:root[data-theme="dark"] .workflow-diagram {
+  --wd-canvas: #1e1f22;
+  --wd-grid: rgba(255, 255, 255, 0.12);
+  --wd-rule: rgba(255, 255, 255, 0.24);
+  --wd-edge: #ffffff;
+  --wd-edge-rework: #d0d4dc;
+  --wd-legend-ink: #c4c7ce;
+}
+
+.workflow-canvas {
+  overflow-x: auto;
+  background: var(--wd-canvas);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
+}
+
+.workflow-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Below this the labels are too small to read, so the board scrolls instead. */
+  min-width: 720px;
+}
+
+.wd-canvas-bg {
+  fill: var(--wd-canvas);
+}
+
+.wd-grid-line {
+  fill: none;
+  stroke: var(--wd-grid);
+}
+
+.wd-lane-bg {
+  fill: var(--wd-lane-bg);
+}
+
+.wd-lane-rule {
+  stroke: var(--wd-rule);
+}
+
+.wd-owner-rule {
+  stroke: var(--wd-lane-sep);
+}
+
+.wd-owner-name {
+  fill: var(--wd-lane-ink);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.wd-node-box {
+  fill: var(--wd-node-bg);
+  stroke: var(--wd-node-border);
+  stroke-width: 2;
+}
+
+.wd-node-human .wd-node-box {
+  fill: var(--wd-human-bg);
+}
+
+.wd-node-title,
+.wd-node-sub {
+  font-family: var(--font-body);
+  text-anchor: middle;
+}
+
+.wd-node-title {
+  fill: var(--wd-node-ink);
+  font-size: 13.4px;
+  font-weight: 700;
+}
+
+.wd-node-sub {
+  fill: var(--wd-node-sub);
+  font-size: 10.9px;
+  font-weight: 500;
+}
+
+.wd-node-human .wd-node-title,
+.wd-node-human .wd-node-sub {
+  fill: var(--wd-human-ink);
+}
+
+.wd-edge-solid {
+  fill: none;
+  stroke: var(--wd-edge);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+
+.wd-edge-rework {
+  fill: none;
+  stroke: var(--wd-edge-rework);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  stroke-linejoin: round;
+}
+
+.wd-arrow-head,
+.wd-legend-arrow {
+  fill: var(--wd-edge);
+}
+
+.wd-arrow-head-rework,
+.wd-legend-arrow-rework {
+  fill: var(--wd-edge-rework);
+}
+
+.wd-human-badge rect {
+  fill: var(--wd-human-bg);
+}
+
+.wd-human-badge circle,
+.wd-human-badge path {
+  fill: none;
+  stroke: var(--wd-human-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.workflow-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--wd-legend-ink);
+}
+
+.workflow-legend-heading {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.workflow-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.workflow-legend-swatch {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--wd-node-border);
+  border-radius: 4px;
+  background: var(--wd-node-bg);
+}
+
+.workflow-legend-swatch.human {
+  background: var(--wd-human-bg);
+}
+
+.workflow-legend-line {
+  width: 28px;
+  height: 8px;
 }
 
 .workflow-figure figcaption {
