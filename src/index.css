@@ -719,3 +719,67 @@ p.ant-typography {
     transform: none;
   }
 }
+
+/* Workflow page: crew cards, pipeline figure and stage list. */
+.section-intro {
+  max-width: 60ch;
+  color: var(--color-text-muted);
+}
+
+.crew-role {
+  display: block;
+  font-size: 0.75rem;
+}
+
+.crew-model {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--color-link);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.workflow-figure {
+  margin: 16px 0 24px;
+}
+
+.workflow-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.workflow-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.workflow-steps {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+.workflow-steps li {
+  margin-bottom: 10px;
+}
+
+.workflow-steps .stage-text {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+}
+
+.workflow-gate {
+  max-width: 640px;
+}
+
+.workflow-gate + .workflow-gate {
+  margin-top: 12px;
+}
+
+.workflow-gate .ant-card-meta-description {
+  color: var(--color-text-muted);
+}

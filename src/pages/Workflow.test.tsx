@@ -1,0 +1,65 @@
+import { render, screen, within } from "@testing-library/react";
+import { crew, decisions, gates, stages, workflowIntro, workflowOutro } from "../data/workflow";
+import Workflow from "./Workflow";
+
+describe("Workflow", () => {
+  it("shows the intro paragraphs", () => {
+    render(<Workflow />);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "How I build with a crew of agents" }),
+    ).toBeInTheDocument();
+    for (const p of workflowIntro) {
+      expect(screen.getByText(p)).toBeInTheDocument();
+    }
+  });
+
+  it("shows a card for every crew member", () => {
+    render(<Workflow />);
+    const section = screen.getByRole("region", { name: "Meet the crew" });
+    for (const m of crew) {
+      expect(within(section).getByText(m.name)).toBeInTheDocument();
+      expect(within(section).getByText(m.role)).toBeInTheDocument();
+      expect(within(section).getByText(m.model)).toBeInTheDocument();
+      expect(within(section).getByText(m.description)).toBeInTheDocument();
+    }
+  });
+
+  it("shows the pipeline diagram and every stage", () => {
+    render(<Workflow />);
+    const section = screen.getByRole("region", { name: "The pipeline" });
+    const img = within(section).getByRole("img");
+    expect(img).toHaveAttribute("alt", expect.stringContaining("Swimlane diagram"));
+    const steps = within(section).getAllByRole("listitem");
+    expect(steps).toHaveLength(stages.length);
+    for (const s of stages) {
+      expect(within(section).getByText(s.text)).toBeInTheDocument();
+    }
+  });
+
+  it("shows every human gate", () => {
+    render(<Workflow />);
+    const section = screen.getByRole("region", { name: "Where I stay in the loop" });
+    for (const g of gates) {
+      expect(within(section).getByText(g.title)).toBeInTheDocument();
+      expect(within(section).getByText(g.text)).toBeInTheDocument();
+    }
+  });
+
+  it("explains the model decisions", () => {
+    render(<Workflow />);
+    const section = screen.getByRole("region", { name: "Why the models differ" });
+    for (const d of decisions) {
+      expect(within(section).getByText(d.title)).toBeInTheDocument();
+      expect(within(section).getByText(d.text)).toBeInTheDocument();
+    }
+  });
+
+  it("closes with the outage story", () => {
+    render(<Workflow />);
+    const section = screen.getByRole("region", { name: "When it breaks" });
+    expect(screen.getByRole("heading", { level: 2, name: "When it breaks" })).toBeInTheDocument();
+    for (const p of workflowOutro) {
+      expect(within(section).getByText(p)).toBeInTheDocument();
+    }
+  });
+});

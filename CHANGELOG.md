@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- A "How I build with a crew of agents" page at `/workflow`: the AI-agent development workflow in show-and-tell form — the seven-agent crew with their models, the eight-stage pipeline (with the swimlane diagram), the two human gates, why each model was chosen, and the first outage story. Linked from the header and mobile menu as "Workflow".
+
 - Segmentor and Soteria Model project cards (with Segmentor featured in the top three on the home page).
 - GPL-3.0-or-later license (`LICENSE`).
 - Tours project card, linking to the 360° photo albums at tours.martykokes.com.

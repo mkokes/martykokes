@@ -10,6 +10,7 @@ import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import ProjectDetail from "./pages/ProjectDetail";
 import Projects from "./pages/Projects";
+import WorkflowPage from "./pages/Workflow";
 import { useMediaQuery } from "./useMediaQuery";
 import { THEME_KEY, palette, themeConfig, type Mode, type ThemePref } from "./theme";
 
@@ -60,6 +61,7 @@ export default function App() {
             <Route path="experience" element={<ExperiencePage />} />
             <Route path="projects" element={<Projects />} />
             <Route path="projects/:slug" element={<ProjectDetail />} />
+            <Route path="workflow" element={<WorkflowPage />} />
             <Route path="contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Route>

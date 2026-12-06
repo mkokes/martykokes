@@ -1,0 +1,177 @@
+/**
+ * Portfolio version of my agentic development workflow. The full runbook (ticket
+ * anatomy, Jira state rules, routing labels) lives in my internal wiki — this is
+ * the show-and-tell tour for the site.
+ */
+
+export const workflowIntro = [
+  "My day-to-day looks different from most frontend engineers': I ship with a persistent crew of AI agents. Each one has a name, a defined role, its own memory of our projects, and a model chosen for the job it does — not one big model doing everything badly.",
+  "I talk to one of them, on my phone or Slack. It routes the work. Specs get written, designs get contracted, code gets built, tested, audited and merged — and two decisions stay mine no matter what.",
+  "This is the tour. The full runbook — ticket anatomy, board rules, routing labels — stays in my wiki; what's below is what it feels like from the outside.",
+];
+
+export interface CrewMember {
+  name: string;
+  role: string;
+  model: string;
+  description: string;
+}
+
+export const crew: CrewMember[] = [
+  {
+    name: "Hermes",
+    role: "Orchestrator",
+    model: "DeepSeek V4.1 Flash",
+    description:
+      "The front door. Takes requests from my phone or Slack, restates the ask, routes the work, owns the board and the wiki.",
+  },
+  {
+    name: "Rubber Ducky",
+    role: "Planner",
+    model: "Gemini 4 Neon",
+    description:
+      "Turns a half-formed idea into a spec and a sliced backlog, and argues with me until the scope is sharp.",
+  },
+  {
+    name: "Picasso",
+    role: "Design",
+    model: "Gemini 3.8 Flash",
+    description:
+      "Turns specs into a contract Cody can build without inventing: UI states, design tokens, accessibility roles.",
+  },
+  {
+    name: "Cody",
+    role: "Implementer",
+    model: "Gemini 4 Hydrogen",
+    description:
+      "Writes the code and the tests, opens the pull request, and hands off with proof it runs.",
+  },
+  {
+    name: "Mantis",
+    role: "QA",
+    model: "GLM 5.3",
+    description:
+      "Tries to break it on a real preview before I ever look: flows, keyboard paths, console and network sweeps.",
+  },
+  {
+    name: "Rev",
+    role: "Auditor",
+    model: "DeepSeek V4 Pro",
+    description:
+      "Reviews the diff like a hostile senior engineer — and runs a different model family than Cody on purpose.",
+  },
+  {
+    name: "Sideshow",
+    role: "Offload",
+    model: "Qwen 3.5 9B, local",
+    description:
+      "The intern: cron jobs, summaries, formatting. Runs on my GPU, so it costs nothing.",
+  },
+];
+
+export interface Stage {
+  step: string;
+  title: string;
+  owner: string;
+  text: string;
+}
+
+export const stages: Stage[] = [
+  {
+    step: "1",
+    title: "Intake",
+    owner: "Hermes",
+    text: "One sentence restating what I asked for, plus the questions that would make it wrong.",
+  },
+  {
+    step: "2",
+    title: "Spec",
+    owner: "Rubber Ducky",
+    text: "A gap analysis of what exists versus what I asked for, ranked by severity, before anything is written.",
+  },
+  {
+    step: "3",
+    title: "Plan",
+    owner: "Rubber Ducky",
+    text: "A phased roadmap and sliced tickets. Nothing gets created until I approve the shape.",
+  },
+  {
+    step: "4",
+    title: "Design",
+    owner: "Picasso",
+    text: "States, tokens and accessibility roles, so the build doesn't invent its own UI mid-flight.",
+  },
+  {
+    step: "5",
+    title: "Build",
+    owner: "Cody",
+    text: "Branch, code, tests, pull request. Failures here are cheap and boring, which is the point.",
+  },
+  {
+    step: "6",
+    title: "QA",
+    owner: "Mantis",
+    text: "Real preview, real flows, real console — the browser is the judge, not the ticket text.",
+  },
+  {
+    step: "7",
+    title: "Audit",
+    owner: "Rev",
+    text: "Security, data safety and regressions, on the diff itself rather than what the ticket claims.",
+  },
+  {
+    step: "8",
+    title: "Ship",
+    owner: "Me",
+    text: "I approve the merge, then the crew lands it, closes the board and updates the docs.",
+  },
+];
+
+export interface Gate {
+  title: string;
+  text: string;
+}
+
+export const gates: Gate[] = [
+  {
+    title: "I approve the plan",
+    text: "No tickets, no pages, no code until I say go. The crew returns a proposal and waits.",
+  },
+  {
+    title: "I approve the merge",
+    text: "A clean audit says nothing changed dangerously — not that the right thing changed. After the audit, I see the verdict, the diff summary and anything that drifted from the plan. Product code only: dependency bumps, docs and chores still ship on their own.",
+  },
+  {
+    title: "Some things are refusals, not escalations",
+    text: "No bot types a password, accepts terms of service, or quietly deletes a failing test to get green.",
+  },
+];
+
+export interface Decision {
+  title: string;
+  text: string;
+}
+
+export const decisions: Decision[] = [
+  {
+    title: "Different families write, test and audit",
+    text: "Cody, Mantis and Rev used to share one model family — which meant they shared blind spots. Now three different architectures touch the same code, so a defect that reads as fine to the writer looks wrong to the auditor.",
+  },
+  {
+    title: "Rate caps are budgeted by role",
+    text: "The agents share a metered pool that resets on 5-hour windows. High-capacity workhorses carry the frequent stages; tight-cap models sit as fallbacks on the rare ones, so a sprint never stalls on a rate wall.",
+  },
+  {
+    title: "The cheap work runs at home",
+    text: "Scheduled jobs and summarisation run on a local model, first. Cloud models only step in when the GPU is busy — that's how a hobby budget survives a real workload.",
+  },
+  {
+    title: "Failover is part of the design",
+    text: "Every agent has a two-step fallback chain. When a provider fails, a turn gets slower, not lost.",
+  },
+];
+
+export const workflowOutro = [
+  "This crew broke on its first real day: a provider's spend cap tripped mid-session and the fallback was pointed at a route with no credentials, so the turn died after three retries. The fix was one line per agent — and the failure mode now lives in the runbook next to the fix.",
+  "That's the loop I actually like. The agents ship the features; when they break something, the postmortem is written before the next ticket starts.",
+];

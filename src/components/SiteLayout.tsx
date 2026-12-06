@@ -16,6 +16,7 @@ export const navItems = [
   { to: "/about", label: "About" },
   { to: "/experience", label: "Experience" },
   { to: "/projects", label: "Projects" },
+  { to: "/workflow", label: "Workflow" },
   { to: "https://tours.martykokes.com/", label: "Tours" },
   { to: "/contact", label: "Contact" },
 ];
