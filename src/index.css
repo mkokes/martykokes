@@ -772,12 +772,11 @@ p.ant-typography {
   color: var(--color-text-muted);
 }
 
+/* Section wraps each child in a motion.div, so sibling selectors can't reach
+   the cards themselves — space them with the card's own margin. */
 .workflow-gate {
   max-width: 640px;
-}
-
-.workflow-gate + .workflow-gate {
-  margin-top: 20px;
+  margin-bottom: 20px;
 }
 
 .workflow-gate .ant-card-meta-description {
