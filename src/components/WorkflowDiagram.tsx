@@ -14,7 +14,7 @@ const OWNER_W = 196;
 const NODE_W = 118;
 const NODE_H = 58;
 const NODE_RADIUS = 10;
-const CANVAS_W = 1120;
+const CANVAS_W = 1174;
 const CANVAS_H = diagramLanes.length * LANE_H;
 const AVATAR_SIZE = 56;
 const AVATAR_X = OWNER_W - 18 - AVATAR_SIZE;
@@ -71,10 +71,10 @@ function connectors(b: Record<string, Box>) {
       d: `M ${b.design.right} ${b.design.cy} H ${b.build.left - 16} V ${b.build.cy} H ${b.build.left - 3}`,
     },
     {
-      d: `M ${b.build.right} ${b.build.cy} H ${b.qa.left - 14} V ${b.qa.cy} H ${b.qa.left - 3}`,
+      d: `M ${b.build.right} ${b.build.cy} H ${(b.build.right + b.qa.left) / 2} V ${b.qa.cy} H ${b.qa.left - 3}`,
     },
-    { d: `M ${b.qa.right} ${b.qa.cy} H ${b.qa.right + 14} V ${b.audit.cy} H ${b.audit.right + 3}` },
-    { d: `M ${b.audit.cx} ${b.audit.top} V ${b.appMerge.cy} H ${b.appMerge.left - 3}` },
+    { d: `M ${b.qa.right} ${b.qa.cy} H ${b.audit.left + 36} V ${b.audit.top - 3}` },
+    { d: `M ${b.audit.cx} ${b.audit.top} V ${b.appMerge.bottom + 3}` },
     { d: `M ${b.appMerge.cx} ${b.appMerge.top} V ${b.close.bottom + 3}` },
     {
       d: `M ${b.appPlan.right} ${b.appPlan.cy} H ${b.plan.right + 22} V ${b.plan.cy} H ${b.plan.right + 3}`,

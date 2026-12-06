@@ -222,7 +222,7 @@ export interface DiagramNode {
 
 export const diagramNodes: DiagramNode[] = [
   { id: "intake", lane: "hermes", title: "Intake", sub: "restate · route", left: 14 },
-  { id: "close", lane: "hermes", title: "Close", sub: "merge · done", left: 790 },
+  { id: "close", lane: "hermes", title: "Close", sub: "merge · done", left: 844 },
   { id: "spec", lane: "ducky", title: "Spec", sub: "gap analysis", left: 172 },
   { id: "plan", lane: "ducky", title: "Plan", sub: "tickets · gates", left: 320 },
   {
@@ -238,11 +238,11 @@ export const diagramNodes: DiagramNode[] = [
     lane: "marty",
     title: "Approves merge",
     sub: "after audit",
-    left: 790,
+    left: 844,
     human: true,
   },
   { id: "design", lane: "picasso", title: "Design", sub: "tokens · states", left: 468 },
   { id: "build", lane: "cody", title: "Build", sub: "tests · PR", left: 616 },
   { id: "qa", lane: "mantis", title: "QA", sub: "preview run", left: 750 },
-  { id: "audit", lane: "rev", title: "Audit", sub: "diff audit", left: 675 },
+  { id: "audit", lane: "rev", title: "Audit", sub: "diff audit", left: 844 },
 ];
