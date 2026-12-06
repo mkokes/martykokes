@@ -777,7 +777,7 @@ p.ant-typography {
 }
 
 .workflow-gate + .workflow-gate {
-  margin-top: 12px;
+  margin-top: 20px;
 }
 
 .workflow-gate .ant-card-meta-description {
