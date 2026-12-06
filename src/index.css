@@ -186,7 +186,7 @@ p.ant-typography {
   white-space: nowrap;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .nav-desktop {
     display: none !important;
   }
@@ -718,6 +718,13 @@ p.ant-typography {
     transition: none;
     transform: none;
   }
+}
+
+/* Anchor targets must clear the fixed header when scrolled to. */
+.site-header + .page h1,
+.site-header + .page h2,
+[id] {
+  scroll-margin-top: 76px;
 }
 
 /* Workflow page: crew cards, pipeline figure and stage list. */
