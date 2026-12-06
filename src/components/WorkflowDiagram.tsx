@@ -71,7 +71,7 @@ function connectors(b: Record<string, Box>) {
       d: `M ${b.design.right} ${b.design.cy} H ${b.build.left - 16} V ${b.build.cy} H ${b.build.left - 3}`,
     },
     {
-      d: `M ${b.build.right} ${b.build.cy} H ${(b.build.right + b.qa.left) / 2} V ${b.qa.cy} H ${b.qa.left - 3}`,
+      d: `M ${b.build.right} ${b.build.cy} H ${b.qa.cx} V ${b.qa.top - 3}`,
     },
     { d: `M ${b.qa.right} ${b.qa.cy} H ${b.audit.left + 36} V ${b.audit.top - 3}` },
     { d: `M ${b.audit.cx} ${b.audit.top} V ${b.appMerge.bottom + 3}` },
