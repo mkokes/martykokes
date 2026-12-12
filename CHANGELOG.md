@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A "How I build with a crew of agents" page at `/workflow`: the AI-agent development workflow in show-and-tell form — the seven-agent crew with their models, the eight-stage pipeline (with the swimlane diagram), the two human gates, why each model was chosen, and the first outage story. Linked from the header and mobile menu as "Workflow".
 
+- Scout joins the crew as the research agent: cited answers to the questions the other five would otherwise guess at (what already exists, what the docs say, who else does this). New Scout avatar on the crew card.
+
 - Segmentor and Soteria Model project cards (with Segmentor featured in the top three on the home page).
 - GPL-3.0-or-later license (`LICENSE`).
 - Tours project card, linking to the 360° photo albums at tours.martykokes.com.
@@ -20,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Re-optimised the crew's models for cost and independent review: cloud inference now runs entirely through OpenRouter with one local model behind each agent, so a provider outage — or an empty balance — degrades to slow instead of dead. Cody is on DeepSeek V4 Pro, Rev on GLM 5.4 (deliberately a different model family from the one writing the code), Picasso on Gemini 4 Hydrogen, Mantis on Gemini 3.8 Flash, and Rubber Ducky on DeepSeek V4 Pro.
 - Removed Hermitic from the home page's "What I'm working on now" section — the Android client is no longer being pursued.
 - Rebuilt the `/workflow` pipeline figure as a live swimlane diagram rather than a screenshot: it scales to the page, follows the light/dark theme, and labels each owner's lane with their avatar. The crew cards on the same page show those avatars too.
 - Updated ReceiptVault progress on the home page with offline/UX polish PRs and its AWS deploy status.

@@ -19,7 +19,9 @@ describe("Workflow", () => {
     for (const m of crew) {
       expect(within(section).getByText(m.name)).toBeInTheDocument();
       expect(within(section).getByText(m.role)).toBeInTheDocument();
-      expect(within(section).getByText(m.model)).toBeInTheDocument();
+      // Models repeat across roles (Hermes and Scout both run DeepSeek V4.1 Flash), so assert
+      // presence, not uniqueness.
+      expect(within(section).getAllByText(m.model).length).toBeGreaterThan(0);
       expect(within(section).getByText(m.description)).toBeInTheDocument();
     }
   });

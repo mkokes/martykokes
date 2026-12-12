@@ -10,6 +10,7 @@ import mantisAvatar from "../assets/workflow/avatars/mantis.webp";
 import picassoAvatar from "../assets/workflow/avatars/picasso.webp";
 import revAvatar from "../assets/workflow/avatars/rev.webp";
 import rubberDuckyAvatar from "../assets/workflow/avatars/rubber-ducky.webp";
+import scoutAvatar from "../assets/workflow/avatars/scout.webp";
 import sideshowAvatar from "../assets/workflow/avatars/sideshow.webp";
 
 export const workflowIntro = [
@@ -39,7 +40,7 @@ export const crew: CrewMember[] = [
   {
     name: "Rubber Ducky",
     role: "Planner",
-    model: "Gemini 4 Neon",
+    model: "DeepSeek V4 Pro",
     avatar: rubberDuckyAvatar,
     description:
       "Turns a half-formed idea into a spec and a sliced backlog, and argues with me until the scope is sharp.",
@@ -47,7 +48,7 @@ export const crew: CrewMember[] = [
   {
     name: "Picasso",
     role: "Design",
-    model: "Gemini 3.8 Flash",
+    model: "Gemini 4 Hydrogen",
     avatar: picassoAvatar,
     description:
       "Turns specs into a contract Cody can build without inventing: UI states, design tokens, accessibility roles.",
@@ -55,7 +56,7 @@ export const crew: CrewMember[] = [
   {
     name: "Cody",
     role: "Implementer",
-    model: "Gemini 4 Hydrogen",
+    model: "DeepSeek V4 Pro",
     avatar: codyAvatar,
     description:
       "Writes the code and the tests, opens the pull request, and hands off with proof it runs.",
@@ -63,7 +64,7 @@ export const crew: CrewMember[] = [
   {
     name: "Mantis",
     role: "QA",
-    model: "GLM 5.3",
+    model: "Gemini 3.8 Flash",
     avatar: mantisAvatar,
     description:
       "Tries to break it on a real preview before I ever look: flows, keyboard paths, console and network sweeps.",
@@ -71,10 +72,18 @@ export const crew: CrewMember[] = [
   {
     name: "Rev",
     role: "Auditor",
-    model: "DeepSeek V4 Pro",
+    model: "GLM 5.4",
     avatar: revAvatar,
     description:
       "Reviews the diff like a hostile senior engineer — and runs a different model family than Cody on purpose.",
+  },
+  {
+    name: "Scout",
+    role: "Research",
+    model: "DeepSeek V4.1 Flash",
+    avatar: scoutAvatar,
+    description:
+      "Answers the questions the other five would otherwise guess at: what already exists, what the docs actually say, who else does this — cited, not invented.",
   },
   {
     name: "Sideshow",
@@ -98,7 +107,7 @@ export const stages: Stage[] = [
     step: "1",
     title: "Intake",
     owner: "Hermes",
-    text: "One sentence restating what I asked for, plus the questions that would make it wrong.",
+    text: "One sentence restating what I asked for, the questions that would make it wrong, and which kind of work this actually is — build, fix, review or research — before anything starts.",
   },
   {
     step: "2",
@@ -175,8 +184,8 @@ export const decisions: Decision[] = [
     text: "Cody, Mantis and Rev used to share one model family — which meant they shared blind spots. Now three different architectures touch the same code, so a defect that reads as fine to the writer looks wrong to the auditor.",
   },
   {
-    title: "Rate caps are budgeted by role",
-    text: "The agents share a metered pool that resets on 5-hour windows. High-capacity workhorses carry the frequent stages; tight-cap models sit as fallbacks on the rare ones, so a sprint never stalls on a rate wall.",
+    title: "Cost is budgeted by role",
+    text: "The models that take the most turns are the cheap ones; only the audit's short verdicts touch a frontier model. A full feature — spec, design, build, QA, audit — costs cents, not dollars, and a bad week is visible in one balance.",
   },
   {
     title: "The cheap work runs at home",
@@ -184,7 +193,7 @@ export const decisions: Decision[] = [
   },
   {
     title: "Failover is part of the design",
-    text: "Every agent has a two-step fallback chain. When a provider fails, a turn gets slower, not lost.",
+    text: "Every agent runs one cloud model with one local model behind it. If the provider fails — or the balance runs out — the turn degrades to slow, not dead. The fallback layer can't bill, which is the whole point.",
   },
 ];
 
