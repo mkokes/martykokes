@@ -4,7 +4,6 @@ import {
   CloudServerOutlined,
   ExportOutlined,
   GithubOutlined,
-  MobileOutlined,
   RightOutlined,
 } from "@ant-design/icons";
 import { Link } from "react-router-dom";
@@ -22,7 +21,7 @@ export default function NowFeature() {
         <Card key={project.name} className="soft-card now-card">
           <div className="now-head">
             <span className="icon-badge">
-              {project.icon === "mobile" ? <MobileOutlined /> : <CloudServerOutlined />}
+              <CloudServerOutlined />
             </span>
             <div>
               <Typography.Title level={3} style={{ margin: 0 }}>

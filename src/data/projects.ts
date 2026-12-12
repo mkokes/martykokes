@@ -34,7 +34,6 @@ export interface NowProject {
   status: string;
   tagline: string;
   url?: string;
-  icon?: "cloud" | "mobile";
   story: string[];
   tech: string[];
   done: string[];
@@ -173,7 +172,6 @@ export const now: NowProject[] = [
     status: "Live",
     tagline: "Snap a paper receipt, get a searchable archive.",
     url: "https://receiptvault.martykokes.com",
-    icon: "cloud",
     story: [
       "ReceiptVault is a phone-first app for our household. Take a photo of a receipt (or several for a long one), and Amazon Textract pulls out the store, date, totals and line items into one shared archive we can search by store, date or amount.",
       "Really it's my excuse to build a real serverless AWS stack from end to end, on a budget of under $15 a month. The database pauses when nobody's using it, nothing sits in a VPC, and every piece is defined in Terraform.",
@@ -204,38 +202,5 @@ export const now: NowProject[] = [
       { label: "Infrastructure", url: "https://github.com/mkokes/receiptvault-infra" },
       { label: "Web", url: "https://github.com/mkokes/receiptvault-web" },
     ],
-  },
-  {
-    name: "Hermitic",
-    status: "Active",
-    tagline: "Native Android client for talking to a self-hosted Hermes agent.",
-    icon: "mobile",
-    story: [
-      "Hermitic is a native Android app for communicating remotely and securely with a self-hosted Hermes Agent instance over HTTPS, routed through a Cloudflare Tunnel with Cloudflare Access service tokens or mTLS client certificates.",
-      "Secrets stay in the Android Keystore behind biometric lock, conversations cache locally in Room, and live runs stream over SSE with automatic drop recovery and inline tool-approval cards.",
-    ],
-    tech: [
-      "Kotlin",
-      "Jetpack Compose",
-      "Material 3",
-      "Room",
-      "OkHttp",
-      "SSE",
-      "Hilt",
-      "Android Keystore",
-    ],
-    done: [
-      "Phase 1 core: Keystore vault, biometric lock & mTLS",
-      "REST client, Room 2.7.1 cache & SSE drop reconciliation",
-      "Streaming chat, tool timeline & inline Approve/Deny/Clarify cards",
-      "E2E unit tests, R8 release hardening & local APK builds",
-      "Cloudflare Tunnel + Access host setup guide",
-    ],
-    next: [
-      "Phase 1.5: live API DTO/SSE replay sync, streaming Markdown & /steer",
-      "Compose UI instrumented tests & emulator live-server smoke suite",
-      "Multi-profile routing & daily-driver APK polish",
-    ],
-    repos: [{ label: "Android", url: "https://github.com/mkokes/hermitic" }],
   },
 ];
