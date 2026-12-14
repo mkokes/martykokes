@@ -787,6 +787,15 @@ p.ant-typography {
   color: var(--color-text-muted);
 }
 
+/* The architecture prose introduces a full-width figure, so it runs the full column
+   instead of the 60ch cap `section-intro` applies to one-line intros — and it is body
+   copy, not a caption, so it uses the text colour rather than muted. */
+.wf-architecture-prose {
+  max-width: none;
+  color: var(--color-text);
+  margin-bottom: var(--space-6);
+}
+
 .crew-role {
   display: block;
   font-size: 0.75rem;
@@ -1003,6 +1012,7 @@ p.ant-typography {
   margin-top: 8px;
   font-size: 0.8rem;
   color: var(--color-text-muted);
+  max-width: 70ch;
 }
 
 .workflow-raster {
@@ -1032,13 +1042,16 @@ p.ant-typography {
   display: block;
 }
 
+.wf-wiki-divider {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-4);
+  margin-top: var(--space-8);
+}
+
 .wf-wiki-note {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   max-width: 70ch;
-  border-top: 1px solid var(--color-border);
-  padding-top: var(--space-4);
-  margin-top: var(--space-8);
 }
 
 .workflow-steps {
@@ -1053,6 +1066,7 @@ p.ant-typography {
 .workflow-steps .stage-text {
   margin: 2px 0 0;
   color: var(--color-text-muted);
+  max-width: 70ch;
 }
 
 /* Section wraps each child in a motion.div, so sibling selectors can't reach

@@ -107,7 +107,7 @@ export default function Workflow() {
         </Typography.Title>
         {/* The prose under this heading is the diagram's text equivalent, which is why the
             rasters themselves carry no alt: say what the picture shows, then show it. */}
-        <p className="section-intro">{tailnetDiagramProse}</p>
+        <p className="wf-architecture-prose">{tailnetDiagramProse}</p>
         <figure className="workflow-figure">
           <div className="workflow-canvas">
             <img
@@ -165,7 +165,9 @@ export default function Workflow() {
             {p}
           </Typography.Paragraph>
         ))}
-        <p className="wf-wiki-note">{workflowWikiNote}</p>
+        <div className="wf-wiki-divider">
+          <p className="wf-wiki-note">{workflowWikiNote}</p>
+        </div>
       </Section>
     </>
   );
