@@ -13,11 +13,19 @@ import rubberDuckyAvatar from "../assets/workflow/avatars/rubber-ducky.webp";
 import scoutAvatar from "../assets/workflow/avatars/scout.webp";
 import sideshowAvatar from "../assets/workflow/avatars/sideshow.webp";
 
-export const workflowIntro = [
-  "My day-to-day looks different from most frontend engineers': I ship with a persistent crew of AI agents. Each one has a name, a defined role, its own memory of our projects, and a model chosen for the job it does — not one big model doing everything badly.",
-  "I talk to one of them, on my phone or Slack. It routes the work. Specs get written, designs get contracted, code gets built, tested, audited and merged — and two decisions stay mine no matter what.",
-  "This is the tour. The full runbook — ticket anatomy, board rules, routing labels — stays in my wiki; what's below is what it feels like from the outside.",
-];
+export const crewIntro =
+  "My day-to-day looks different from most frontend engineers': I ship with a persistent crew of AI agents. Each one has a name, a defined role, its own memory of our projects, and a model chosen for the job it does — not one big model doing everything badly.";
+
+export const workflowWikiNote =
+  "The full runbook — ticket anatomy, board rules, routing labels — stays in my wiki. What's above is what it feels like from the outside.";
+
+/**
+ * Caption for the tailnet architecture figure. Content lives here, not in the page
+ * (AGENTS.md): the drawing itself is a decorative raster, so this string is also its
+ * only text alternative — say what the diagram shows, not that a diagram is there.
+ */
+export const tailnetDiagramCaption =
+  "Nothing is exposed to the internet. The phone runs the Hermes web client and reaches the workstation over the Tailscale tailnet (WireGuard), over HTTPS. The workstation runs the gateway and eight agent profiles. It asks the model server for local inference — llama.cpp serving Qwen 2.5 7B — and calls OpenRouter on the internet for cloud models. OpenRouter broadcasts a copy of every call to Langfuse for traces and cost. Dashed lines are copies of a call, not a call of their own.";
 
 export interface CrewMember {
   name: string;
@@ -83,7 +91,7 @@ export const crew: CrewMember[] = [
     model: "DeepSeek V4.1 Flash",
     avatar: scoutAvatar,
     description:
-      "Answers the questions the other five would otherwise guess at: what already exists, what the docs actually say, who else does this — cited, not invented.",
+      "Answers the questions the rest of the crew would otherwise guess at: what already exists, what the docs actually say, who else does this — cited, not invented.",
   },
   {
     name: "Sideshow",
@@ -94,6 +102,24 @@ export const crew: CrewMember[] = [
       "The intern: cron jobs, summaries, formatting. Runs on my dedicated Quadro M4000 llama.cpp server over Tailscale, so it costs nothing.",
   },
 ];
+
+/**
+ * Hero copy. It sits *after* `crew` so the agent count derives from the array instead of
+ * being restated — the same drift that put "the other five" on Scout's card. The gate
+ * count stays literal because only two things are approval gates: the third card in
+ * `gates` is a refusal rule, not a gate, so `gates.length` would be the wrong number.
+ */
+export interface WorkflowHero {
+  eyebrow: string;
+  thesis: string;
+  proof: string[];
+}
+
+export const workflowHero: WorkflowHero = {
+  eyebrow: "Agentic workflow · live fleet",
+  thesis: `I talk to one agent on my phone or Slack. ${crew.length} specialists spec, design, build, QA and audit the work — and two decisions still belong to me.`,
+  proof: [`${crew.length} named agents`, "2 human gates", "Self-hosted M4000 offload"],
+};
 
 export interface Stage {
   step: string;
@@ -193,7 +219,7 @@ export const decisions: Decision[] = [
   },
   {
     title: "Failover is part of the design",
-    text: "Every agent runs a three-hop chain: OpenRouter cloud primary, then the llama.cpp server over Tailscale, then local Ollama (with Sideshow running that chain in reverse). If a provider fails — or the balance runs out — the turn degrades to slow, not dead.",
+    text: "Every agent runs a three-hop chain: OpenRouter cloud primary, then the llama.cpp server over Tailscale, then local Ollama — qwen3.5:9b for every profile, qwen2.5-coder:7b for Cody, with Sideshow running that chain in reverse. If a provider fails — or the balance runs out — the turn degrades to slow, not dead.",
   },
   {
     title: "Traces, not guesswork",
@@ -259,17 +285,4 @@ export const diagramNodes: DiagramNode[] = [
   { id: "build", lane: "cody", title: "Build", sub: "tests · PR", left: 616 },
   { id: "qa", lane: "mantis", title: "QA", sub: "preview run", left: 750 },
   { id: "audit", lane: "rev", title: "Audit", sub: "diff audit", left: 844 },
-];
-
-export interface RoutingBotGroup {
-  bots: string;
-  model: string;
-}
-
-export const routingCloudGroups: RoutingBotGroup[] = [
-  { bots: "Sauron · Scout", model: "DeepSeek V4.1 Flash" },
-  { bots: "Rubber Ducky · Cody", model: "DeepSeek V4 Pro" },
-  { bots: "Picasso", model: "Gemini 4 Hydrogen" },
-  { bots: "Mantis", model: "Gemini 3.8 Flash" },
-  { bots: "Rev", model: "GLM 5.4" },
 ];

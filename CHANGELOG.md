@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- A Tailscale architecture diagram on `/workflow`, replacing the old model-routing SVG: phone (Hermes web client), workstation (gateway + 8 profiles) and model server (llama.cpp) inside one tailnet boundary, with the single egress to OpenRouter and OpenRouter's Broadcast to Langfuse. Built with the `diagram-design` skill in the Kokes skin, shipped as light **and** dark rasters selected by theme.
 - A "How I build with a crew of agents" page at `/workflow`: the AI-agent development workflow in show-and-tell form — the seven-agent crew with their models, the eight-stage pipeline (with the swimlane diagram), the two human gates, why each model was chosen, and the first outage story. Linked from the header and mobile menu as "Workflow".
 
 - Scout joins the crew as the research agent: cited answers to the questions the other five would otherwise guess at (what already exists, what the docs say, who else does this). New Scout avatar on the crew card.
@@ -22,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The `/workflow` page now opens with a hero: a one-line thesis and a three-item proof strip (8 named agents · 2 human gates · self-hosted M4000 offload), instead of a flat heading over three equal-weight paragraphs. The paragraph about the crew's names and per-role models moved into the crew section it introduces, and the runbook caveat moved to the page footer. Scout's card no longer claims a crew count ("the rest of the crew") so it cannot drift again.
 - Corrected the Langfuse claim on the `/workflow` page. It was framed as "Cody and Rev are trialling Langfuse"; traces actually arrive via OpenRouter's account-wide **Broadcast** feature, which needs no code changes and no per-agent wiring, and covers every model call in the fleet. The decision card, the routing diagram's labels and its screen-reader text now say that.
 - The `/workflow` page's "When it breaks" section now makes the self-improving part explicit: a postmortem produces a rule that goes into the crew's own instructions, loaded by every agent on its next turn — with two concrete examples ("never assume the fallback route has credentials", "check a model name against the live config before it goes on a page").
 - The orchestrator is **Sauron** on the `/workflow` page (and in the swimlane diagram's lane labels and screen-reader text), matching the agent's actual name. "Hermes" is the software it runs on; the card had been using the software's name for the agent. Avatar asset renamed to `sauron.webp`.

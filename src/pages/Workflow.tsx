@@ -2,24 +2,46 @@ import { Card, Typography } from "antd";
 import Section from "../components/Section";
 import CardGrid from "../components/CardGrid";
 import InteractiveCard from "../components/InteractiveCard";
-import ModelRoutingDiagram from "../components/ModelRoutingDiagram";
 import WorkflowDiagram from "../components/WorkflowDiagram";
-import { crew, decisions, gates, stages, workflowIntro, workflowOutro } from "../data/workflow";
+import tailnetRig from "../assets/workflow/tailnet-rig.png";
+import tailnetRigDark from "../assets/workflow/tailnet-rig-dark.png";
+import {
+  crew,
+  crewIntro,
+  decisions,
+  gates,
+  stages,
+  tailnetDiagramCaption,
+  workflowHero,
+  workflowOutro,
+  workflowWikiNote,
+} from "../data/workflow";
 
 export default function Workflow() {
   return (
     <>
-      <Typography.Title level={1}>How I build with a crew of agents</Typography.Title>
-      {workflowIntro.map((p) => (
-        <Typography.Paragraph key={p} className="lead">
-          {p}
-        </Typography.Paragraph>
-      ))}
+      <header className="wf-hero">
+        <p className="wf-eyebrow">{workflowHero.eyebrow}</p>
+        <Typography.Title level={1}>How I build with a crew of agents</Typography.Title>
+        <Typography.Paragraph className="wf-thesis">{workflowHero.thesis}</Typography.Paragraph>
+        <ul className="wf-proof">
+          {workflowHero.proof.map((item, index) => (
+            <li
+              key={item}
+              className={index === 0 ? "wf-proof-pill wf-proof-pill--accent" : "wf-proof-pill"}
+            >
+              <span className="wf-proof-dot" aria-hidden="true" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </header>
 
       <Section labelledBy="the-crew">
         <Typography.Title level={2} id="the-crew">
           Meet the crew
         </Typography.Title>
+        <p className="section-intro">{crewIntro}</p>
         <CardGrid
           items={crew}
           getKey={(m) => m.name}
@@ -98,13 +120,26 @@ export default function Workflow() {
           Why the models differ
         </Typography.Title>
         <figure className="workflow-figure">
-          <ModelRoutingDiagram />
-          <figcaption>
-            How requests route across the tailnet: seven cloud-primary bots hit OpenRouter first and
-            fail over through the Server to local Ollama; Sideshow runs that chain in reverse.
-            OpenRouter's Broadcast sends every model call to Langfuse, so the traces cover the whole
-            fleet rather than one agent.
-          </figcaption>
+          {/* Decorative: the figcaption below is the text equivalent, and two images
+              with the same alt would be announced twice. */}
+          <div className="workflow-canvas">
+            <img
+              className="workflow-raster workflow-raster-light"
+              src={tailnetRig}
+              width={960}
+              height={400}
+              alt=""
+            />
+            <img
+              className="workflow-raster workflow-raster-dark"
+              src={tailnetRigDark}
+              width={960}
+              height={400}
+              alt=""
+              aria-hidden="true"
+            />
+          </div>
+          <figcaption>{tailnetDiagramCaption}</figcaption>
         </figure>
         {decisions.map((d) => (
           <Card key={d.title} className="soft-card workflow-gate">
@@ -122,6 +157,7 @@ export default function Workflow() {
             {p}
           </Typography.Paragraph>
         ))}
+        <p className="wf-wiki-note">{workflowWikiNote}</p>
       </Section>
     </>
   );
