@@ -1029,16 +1029,3 @@ p.ant-typography {
   font-weight: 500;
 }
 
-.mr-pill-bg {
-  fill: var(--wd-human-bg);
-  stroke: var(--wd-node-border);
-  stroke-width: 1.5;
-}
-
-.mr-pill-ink {
-  fill: var(--wd-human-ink);
-  font-family: var(--font-body);
-  font-size: 10.5px;
-  font-weight: 700;
-  text-anchor: middle;
-}

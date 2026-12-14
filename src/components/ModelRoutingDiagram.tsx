@@ -125,7 +125,7 @@ export default function ModelRoutingDiagram() {
               openrouter.ai/api/v1 · &lt;profile&gt;-openrouter
             </text>
             <text className="wd-node-sub" x="586" y="213">
-              Shared OPENROUTER_API_KEY
+              Per-bot keys for Cody &amp; Rev (attribution)
             </text>
             <text className="wd-node-sub" x="586" y="233">
               Primary (7 bots) · Hop 2 fallback (Sideshow)
