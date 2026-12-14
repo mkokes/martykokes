@@ -19,7 +19,7 @@ export default function ModelRoutingDiagram() {
           className="workflow-svg"
           viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
           role="img"
-          aria-label="Model routing and infrastructure diagram: the Phone connects to the Workstation running the Hermes gateway and all eight profiles. Seven cloud-primary profiles route to OpenRouter first, then fall back to the Server running llama.cpp (qwen2.5-7b-instruct) over Tailscale HTTPS, and finally to local Ollama. Sideshow routes to the Server first, then local Ollama, then OpenRouter. Cody and Rev are trialling Langfuse, which receives their OpenRouter traces."
+          aria-label="Model routing and infrastructure diagram: the Phone connects to the Workstation running the Hermes gateway and all eight profiles. Seven cloud-primary profiles route to OpenRouter first, then fall back to the Server running llama.cpp (qwen2.5-7b-instruct) over Tailscale HTTPS, and finally to local Ollama. Sideshow routes to the Server first, then local Ollama, then OpenRouter. OpenRouter's Broadcast sends every model call to Langfuse."
         >
           <defs>
             <pattern id="mr-grid" width="112" height="96" patternUnits="userSpaceOnUse">
@@ -235,10 +235,10 @@ export default function ModelRoutingDiagram() {
             Observability
           </text>
           <text className="mr-zone-sub" x="864" y="187">
-            Langfuse · trial
+            Langfuse · traces
           </text>
           <text className="wd-node-sub" x="864" y="209">
-            Cody &amp; Rev traces
+            all agent calls
           </text>
           <text className="wd-node-sub" x="864" y="227">
             via OpenRouter Broadcast

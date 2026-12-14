@@ -23,7 +23,7 @@ describe("ModelRoutingDiagram", () => {
     expect(screen.getByText("OpenRouter")).toBeInTheDocument();
     expect(screen.getByText("llama.cpp (llama-server)")).toBeInTheDocument();
     expect(screen.getByText("Local Ollama")).toBeInTheDocument();
-    expect(screen.getByText("Langfuse · trial")).toBeInTheDocument();
+    expect(screen.getByText("Langfuse · traces")).toBeInTheDocument();
 
     for (const group of routingCloudGroups) {
       expect(screen.getByText(group.bots)).toBeInTheDocument();

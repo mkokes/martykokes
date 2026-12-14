@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Corrected the Langfuse claim on the `/workflow` page. It was framed as "Cody and Rev are trialling Langfuse"; traces actually arrive via OpenRouter's account-wide **Broadcast** feature, which needs no code changes and no per-agent wiring, and covers every model call in the fleet. The decision card, the routing diagram's labels and its screen-reader text now say that.
 - The `/workflow` page's "When it breaks" section now makes the self-improving part explicit: a postmortem produces a rule that goes into the crew's own instructions, loaded by every agent on its next turn — with two concrete examples ("never assume the fallback route has credentials", "check a model name against the live config before it goes on a page").
 - The orchestrator is **Sauron** on the `/workflow` page (and in the swimlane diagram's lane labels and screen-reader text), matching the agent's actual name. "Hermes" is the software it runs on; the card had been using the software's name for the agent. Avatar asset renamed to `sauron.webp`.
 - Re-optimised the crew's models for cost and independent review: cloud inference now runs entirely through OpenRouter with one local model behind each agent, so a provider outage — or an empty balance — degrades to slow instead of dead. Cody is on DeepSeek V4 Pro, Rev on GLM 5.4 (deliberately a different model family from the one writing the code), Picasso on Gemini 4 Hydrogen, Mantis on Gemini 3.8 Flash, and Rubber Ducky on DeepSeek V4 Pro.

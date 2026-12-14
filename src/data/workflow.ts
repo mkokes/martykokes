@@ -197,7 +197,7 @@ export const decisions: Decision[] = [
   },
   {
     title: "Traces, not guesswork",
-    text: "Cody and Rev are trialling Langfuse: their OpenRouter calls are broadcast into a Langfuse project, so every build and audit turn leaves a trace — latency, tokens, cost — instead of a hunch about what the week really cost.",
+    text: "OpenRouter's Broadcast ships every model call to Langfuse — no code changes, no per-agent wiring, which is why nothing about tracing shows up in the crew's own config. Each turn leaves a trace with latency, tokens and cost, so a bad week shows up in a chart instead of a hunch.",
   },
 ];
 
