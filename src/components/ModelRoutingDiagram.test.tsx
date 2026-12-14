@@ -7,18 +7,23 @@ describe("ModelRoutingDiagram", () => {
     render(<ModelRoutingDiagram />);
     expect(screen.getByRole("img")).toHaveAttribute(
       "aria-label",
-      expect.stringContaining("m4000-llm"),
+      expect.stringContaining("Server"),
+    );
+    expect(screen.getByRole("img")).toHaveAttribute(
+      "aria-label",
+      expect.stringContaining("Langfuse"),
     );
   });
 
   it("renders all tailnet hosts, inference targets, and cloud bot groups", () => {
     render(<ModelRoutingDiagram />);
-    expect(screen.getByText(/pixel-10-pro/)).toBeInTheDocument();
-    expect(screen.getByText(/marty-gaming-pc/)).toBeInTheDocument();
-    expect(screen.getByText("m4000-llm → :8080")).toBeInTheDocument();
+    expect(screen.getByText("Phone")).toBeInTheDocument();
+    expect(screen.getByText("Workstation")).toBeInTheDocument();
+    expect(screen.getByText("Server → :8080")).toBeInTheDocument();
     expect(screen.getByText("OpenRouter")).toBeInTheDocument();
     expect(screen.getByText("llama.cpp (llama-server)")).toBeInTheDocument();
     expect(screen.getByText("Local Ollama")).toBeInTheDocument();
+    expect(screen.getByText("Langfuse · trial")).toBeInTheDocument();
 
     for (const group of routingCloudGroups) {
       expect(screen.getByText(group.bots)).toBeInTheDocument();

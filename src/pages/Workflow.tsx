@@ -101,7 +101,8 @@ export default function Workflow() {
           <ModelRoutingDiagram />
           <figcaption>
             How requests route across the tailnet: seven cloud-primary bots hit OpenRouter first and
-            fail over through m4000-llm to local Ollama; Sideshow runs that chain in reverse.
+            fail over through the Server to local Ollama; Sideshow runs that chain in reverse. Cody
+            and Rev are trialling Langfuse, which traces their OpenRouter calls.
           </figcaption>
         </figure>
         {decisions.map((d) => (

@@ -19,7 +19,7 @@ export default function ModelRoutingDiagram() {
           className="workflow-svg"
           viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
           role="img"
-          aria-label="Model routing and infrastructure diagram: pixel-10-pro connects to marty-gaming-pc running the Hermes gateway and all eight profiles. Seven cloud-primary profiles route to OpenRouter first, then fall back to m4000-llm running llama.cpp (qwen2.5-7b-instruct) over Tailscale HTTPS, and finally to local Ollama. Sideshow routes to m4000-llm first, then local Ollama, then OpenRouter."
+          aria-label="Model routing and infrastructure diagram: the Phone connects to the Workstation running the Hermes gateway and all eight profiles. Seven cloud-primary profiles route to OpenRouter first, then fall back to the Server running llama.cpp (qwen2.5-7b-instruct) over Tailscale HTTPS, and finally to local Ollama. Sideshow routes to the Server first, then local Ollama, then OpenRouter. Cody and Rev are trialling Langfuse, which receives their OpenRouter traces."
         >
           <defs>
             <pattern id="mr-grid" width="112" height="96" patternUnits="userSpaceOnUse">
@@ -52,21 +52,21 @@ export default function ModelRoutingDiagram() {
           <rect className="wd-canvas-bg" width={CANVAS_W} height={CANVAS_H} />
           <rect width={CANVAS_W} height={CANVAS_H} fill="url(#mr-grid)" />
 
-          {/* Column 1: pixel-10-pro client */}
+          {/* Column 1: Phone client */}
           <g className="wd-node">
             <rect className="wd-node-box" x="24" y="24" width="300" height="64" rx="10" />
             <text className="wd-node-title" x="174" y="51">
-              pixel-10-pro
+              Phone
             </text>
             <text className="wd-node-sub" x="174" y="69">
               Telegram · Slack · Android client
             </text>
           </g>
 
-          {/* Column 1: marty-gaming-pc gateway host */}
+          {/* Column 1: Workstation gateway host */}
           <rect className="mr-zone-box" x="24" y="122" width="300" height="374" rx="12" />
           <text className="mr-zone-title" x="40" y="145">
-            marty-gaming-pc
+            Workstation
           </text>
           <text className="mr-zone-sub" x="40" y="161">
             Windows · Hermes gateway · 8 profiles
@@ -132,13 +132,13 @@ export default function ModelRoutingDiagram() {
             </text>
           </g>
 
-          {/* Column 2: m4000-llm llama.cpp box */}
+          {/* Column 2: Server llama.cpp box */}
           <rect className="mr-zone-box" x="416" y="304" width="340" height="192" rx="12" />
           <text className="mr-zone-title" x="432" y="327">
-            m4000-llm
+            Server
           </text>
           <text className="mr-zone-sub" x="432" y="343">
-            Linux (llm-serve) · Quadro M4000 · tailnet-only
+            Linux · Quadro M4000 · tailnet-only
           </text>
           <g className="wd-node">
             <rect className="wd-node-box" x="432" y="356" width="308" height="126" rx="10" />
@@ -146,7 +146,7 @@ export default function ModelRoutingDiagram() {
               llama.cpp (llama-server)
             </text>
             <text className="wd-node-sub" x="586" y="401">
-              m4000-llm → :8080
+              Server → :8080
             </text>
             <text className="wd-node-sub" x="586" y="420">
               qwen2.5-7b-instruct (Q4_K_M · 32K ctx)
@@ -173,13 +173,13 @@ export default function ModelRoutingDiagram() {
               7 Cloud-Primary Bots
             </text>
             <text className="mr-row-model" x="878" y="399">
-              1. OpenRouter → 2. m4000-llm → 3. Ollama
+              1. OpenRouter → 2. Server → 3. Ollama
             </text>
             <text className="mr-row-label" x="878" y="427">
               Sideshow (Offload)
             </text>
             <text className="mr-row-model" x="878" y="445">
-              1. m4000-llm → 2. Ollama → 3. OpenRouter
+              1. Server → 2. Ollama → 3. OpenRouter
             </text>
             <text className="mr-row-model" x="878" y="468">
               Tailnet
@@ -187,7 +187,7 @@ export default function ModelRoutingDiagram() {
           </g>
 
           {/* Connectors */}
-          {/* pixel-10-pro -> marty-gaming-pc */}
+          {/* Phone -> Workstation */}
           <path className="wd-edge-solid" d="M 174 88 V 119" markerEnd="url(#mr-arrow)" />
           <text className="mr-edge-label" x="184" y="108">
             tailnet
@@ -199,7 +199,7 @@ export default function ModelRoutingDiagram() {
             Primary
           </text>
 
-          {/* 7 Cloud-Primary Profiles -> m4000-llm (Hop 1 fallback) */}
+          {/* 7 Cloud-Primary Profiles -> Server (Hop 1 fallback) */}
           <path
             className="wd-edge-rework"
             d="M 308 286 H 346 V 382 H 429"
@@ -209,7 +209,7 @@ export default function ModelRoutingDiagram() {
             Hop 1
           </text>
 
-          {/* Sideshow -> m4000-llm (Primary) */}
+          {/* Sideshow -> Server (Primary) */}
           <path
             className="wd-edge-solid"
             d="M 308 374 H 368 V 418 H 429"
@@ -219,7 +219,7 @@ export default function ModelRoutingDiagram() {
             Primary
           </text>
 
-          {/* m4000-llm -> Local Ollama (Hop 2 / Sideshow Hop 1) */}
+          {/* Server -> Local Ollama (Hop 2 / Sideshow Hop 1) */}
           <path
             className="wd-edge-rework"
             d="M 432 452 H 311"
@@ -229,7 +229,29 @@ export default function ModelRoutingDiagram() {
             Hop 2 (Ollama)
           </text>
 
-          {/* OpenRouter -> Langfuse removed (not integrated) */}
+          {/* Column 3: Observability — Langfuse trial */}
+          <rect className="mr-zone-box" x="848" y="148" width="302" height="118" rx="12" />
+          <text className="mr-zone-title" x="864" y="171">
+            Observability
+          </text>
+          <text className="mr-zone-sub" x="864" y="187">
+            Langfuse · trial
+          </text>
+          <text className="wd-node-sub" x="864" y="209">
+            Cody &amp; Rev traces
+          </text>
+          <text className="wd-node-sub" x="864" y="227">
+            via OpenRouter Broadcast
+          </text>
+          <text className="wd-node-sub" x="864" y="245">
+            latency · tokens · cost
+          </text>
+
+          {/* OpenRouter -> Langfuse (trial) */}
+          <path className="wd-edge-solid" d="M 756 207 H 841" markerEnd="url(#mr-arrow)" />
+          <text className="mr-edge-label" x="798" y="198" textAnchor="middle">
+            traces
+          </text>
         </svg>
       </div>
 

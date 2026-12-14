@@ -88,10 +88,10 @@ export const crew: CrewMember[] = [
   {
     name: "Sideshow",
     role: "Offload",
-    model: "Qwen 2.5 7B · m4000-llm",
+    model: "Qwen 2.5 7B · Server",
     avatar: sideshowAvatar,
     description:
-      "The intern: cron jobs, summaries, formatting. Runs on my dedicated Quadro M4000 llama.cpp box over Tailscale, so it costs nothing.",
+      "The intern: cron jobs, summaries, formatting. Runs on my dedicated Quadro M4000 llama.cpp server over Tailscale, so it costs nothing.",
   },
 ];
 
@@ -189,11 +189,15 @@ export const decisions: Decision[] = [
   },
   {
     title: "The cheap work runs at home",
-    text: "Scheduled jobs and summarisation run on a dedicated llama.cpp box (m4000-llm) over Tailscale, first — falling back to local Ollama and only touching cloud models when both are busy.",
+    text: "Scheduled jobs and summarisation run on the dedicated GPU server (llama.cpp) over Tailscale, first — falling back to local Ollama and only touching cloud models when both are busy.",
   },
   {
     title: "Failover is part of the design",
-    text: "Every agent runs a three-hop chain: OpenRouter cloud primary, then the m4000-llm llama.cpp server over Tailscale, then local Ollama (with Sideshow running that chain in reverse). If a provider fails — or the balance runs out — the turn degrades to slow, not dead.",
+    text: "Every agent runs a three-hop chain: OpenRouter cloud primary, then the llama.cpp server over Tailscale, then local Ollama (with Sideshow running that chain in reverse). If a provider fails — or the balance runs out — the turn degrades to slow, not dead.",
+  },
+  {
+    title: "Traces, not guesswork",
+    text: "Cody and Rev are trialling Langfuse: their OpenRouter calls are broadcast into a Langfuse project, so every build and audit turn leaves a trace — latency, tokens, cost — instead of a hunch about what the week really cost.",
   },
 ];
 
