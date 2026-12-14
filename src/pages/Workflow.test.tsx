@@ -22,9 +22,9 @@ describe("Workflow", () => {
     for (const proof of workflowHero.proof) {
       expect(screen.getByText(proof)).toBeInTheDocument();
     }
-    // The crew intro moved to sit with the crew, not above the fold — the page must not open twice.
-    const crewSection = screen.getByRole("region", { name: "Meet the crew" });
-    expect(within(crewSection).getByText(crewIntro)).toBeInTheDocument();
+    // The crew intro must appear exactly once: the whole point of moving it was that the
+    // page was opening twice. getByText alone would pass even if it rendered twice.
+    expect(screen.getAllByText(crewIntro)).toHaveLength(1);
   });
 
   it("shows a card for every crew member", () => {
@@ -38,6 +38,10 @@ describe("Workflow", () => {
       expect(within(section).getAllByText(m.model).length).toBeGreaterThan(0);
       expect(within(section).getByText(m.description)).toBeInTheDocument();
     }
+    // The "the other five" count bug (crew of 8) must not come back, and the replacement
+    // phrasing must actually be on the page rather than only in the data.
+    expect(within(section).getByText(/the rest of the crew/)).toBeInTheDocument();
+    expect(within(section).queryByText(/the other five/)).not.toBeInTheDocument();
   });
 
   it("shows the pipeline diagram and every stage", () => {
@@ -64,10 +68,12 @@ describe("Workflow", () => {
   it("explains the model decisions and the tailnet architecture diagram", () => {
     render(<Workflow />);
     const section = screen.getByRole("region", { name: "Why the models differ" });
-    // The diagram ships as two decorative rasters (light + dark); the figcaption is the
-    // text equivalent, so assert the prose rather than an alt attribute.
+    // The diagram ships as two decorative rasters (light + dark). Neither carries an alt,
+    // so no image is exposed and the figcaption is the only text alternative — restoring
+    // an alt or dropping the caption breaks one of these two assertions.
     expect(within(section).getByText(/Nothing is exposed to the internet/)).toBeInTheDocument();
-    expect(section.querySelectorAll("img").length).toBe(2);
+    expect(within(section).queryAllByRole("img")).toHaveLength(0);
+    expect(section.querySelectorAll("img")).toHaveLength(2);
     for (const d of decisions) {
       expect(within(section).getByText(d.title)).toBeInTheDocument();
       expect(within(section).getByText(d.text)).toBeInTheDocument();

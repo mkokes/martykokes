@@ -121,17 +121,30 @@ export default function Workflow() {
         <figure className="workflow-figure">
           {/* Decorative: the figcaption below is the text equivalent, and two images
               with the same alt would be announced twice. */}
-          <img className="workflow-raster workflow-raster-light" src={tailnetRig} alt="" />
-          <img
-            className="workflow-raster workflow-raster-dark"
-            src={tailnetRigDark}
-            alt=""
-            aria-hidden="true"
-          />
+          <div className="workflow-canvas">
+            <img
+              className="workflow-raster workflow-raster-light"
+              src={tailnetRig}
+              width={960}
+              height={400}
+              alt=""
+            />
+            <img
+              className="workflow-raster workflow-raster-dark"
+              src={tailnetRigDark}
+              width={960}
+              height={400}
+              alt=""
+              aria-hidden="true"
+            />
+          </div>
           <figcaption>
-            Nothing is exposed to the internet. The phone and the model server are two nodes on one
-            Tailscale tailnet; the workstation is the only machine that calls out — to OpenRouter
-            for cloud models, which broadcasts every call to Langfuse.
+            Nothing is exposed to the internet. The phone runs the Hermes web client and reaches the
+            workstation over the Tailscale tailnet (WireGuard), over HTTPS. The workstation runs the
+            gateway and eight agent profiles. It asks the model server for local inference —
+            llama.cpp serving Qwen 2.5 7B — and calls OpenRouter on the internet for cloud models.
+            OpenRouter broadcasts a copy of every call to Langfuse for traces and cost. Dashed lines
+            are copies of a call, not a call of their own.
           </figcaption>
         </figure>
         {decisions.map((d) => (

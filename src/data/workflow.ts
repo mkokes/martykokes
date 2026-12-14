@@ -13,19 +13,6 @@ import rubberDuckyAvatar from "../assets/workflow/avatars/rubber-ducky.webp";
 import scoutAvatar from "../assets/workflow/avatars/scout.webp";
 import sideshowAvatar from "../assets/workflow/avatars/sideshow.webp";
 
-export interface WorkflowHero {
-  eyebrow: string;
-  thesis: string;
-  proof: string[];
-}
-
-export const workflowHero: WorkflowHero = {
-  eyebrow: "Agentic workflow · live fleet",
-  thesis:
-    "I talk to one agent on my phone or Slack. Eight specialists spec, design, build, QA and audit the work — and two decisions still belong to me.",
-  proof: ["8 named agents", "2 human gates", "Self-hosted M4000 offload"],
-};
-
 export const crewIntro =
   "My day-to-day looks different from most frontend engineers': I ship with a persistent crew of AI agents. Each one has a name, a defined role, its own memory of our projects, and a model chosen for the job it does — not one big model doing everything badly.";
 
@@ -107,6 +94,24 @@ export const crew: CrewMember[] = [
       "The intern: cron jobs, summaries, formatting. Runs on my dedicated Quadro M4000 llama.cpp server over Tailscale, so it costs nothing.",
   },
 ];
+
+/**
+ * Hero copy. It sits *after* `crew` so the agent count derives from the array instead of
+ * being restated — the same drift that put "the other five" on Scout's card. The gate
+ * count stays literal because only two things are approval gates: the third card in
+ * `gates` is a refusal rule, not a gate, so `gates.length` would be the wrong number.
+ */
+export interface WorkflowHero {
+  eyebrow: string;
+  thesis: string;
+  proof: string[];
+}
+
+export const workflowHero: WorkflowHero = {
+  eyebrow: "Agentic workflow · live fleet",
+  thesis: `I talk to one agent on my phone or Slack. ${crew.length} specialists spec, design, build, QA and audit the work — and two decisions still belong to me.`,
+  proof: [`${crew.length} named agents`, "2 human gates", "Self-hosted M4000 offload"],
+};
 
 export interface Stage {
   step: string;
@@ -206,7 +211,7 @@ export const decisions: Decision[] = [
   },
   {
     title: "Failover is part of the design",
-    text: "Every agent runs a three-hop chain: OpenRouter cloud primary, then the llama.cpp server over Tailscale, then local Ollama (with Sideshow running that chain in reverse). If a provider fails — or the balance runs out — the turn degrades to slow, not dead.",
+    text: "Every agent runs a three-hop chain: OpenRouter cloud primary, then the llama.cpp server over Tailscale, then local Ollama — qwen3.5:9b for every profile, qwen2.5-coder:7b for Cody, with Sideshow running that chain in reverse. If a provider fails — or the balance runs out — the turn degrades to slow, not dead.",
   },
   {
     title: "Traces, not guesswork",

@@ -1009,6 +1009,10 @@ p.ant-typography {
   display: block;
   width: 100%;
   height: auto;
+  /* A raster can't scale its type, so hold a legible floor width and let the wrapper
+     scroll — the same contract .workflow-svg follows. Below 720px the drawing would
+     shrink its 12px names to unreadable sizes. */
+  min-width: 720px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
