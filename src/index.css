@@ -727,6 +727,60 @@ p.ant-typography {
   scroll-margin-top: 76px;
 }
 
+/* Workflow hero: eyebrow, thesis line and proof strip above the fold. */
+.wf-hero {
+  padding: var(--space-12) 0 var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.wf-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-link);
+  margin: 0 0 var(--space-3);
+}
+
+.wf-thesis {
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  max-width: 70ch;
+  margin-bottom: 0;
+}
+
+.wf-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wf-proof-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--neutral-tint);
+}
+
+.wf-proof-pill--accent {
+  background: var(--accent-tint);
+}
+
+.wf-proof-dot {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-link);
+}
+
 /* Workflow page: crew cards, pipeline figure and stage list. */
 .section-intro {
   max-width: 60ch;
@@ -776,10 +830,6 @@ p.ant-typography {
   --wd-edge: #242424;
   --wd-edge-rework: #6e6e6e;
   --wd-legend-ink: #5b5b5b;
-  --mr-zone-bg: #e8e9ec;
-  --mr-zone-border: #c8cbd0;
-  --mr-zone-title: #2b2d31;
-  --mr-zone-sub: #3e4147;
 }
 
 :root[data-theme="dark"] .workflow-diagram {
@@ -789,10 +839,6 @@ p.ant-typography {
   --wd-edge: #ffffff;
   --wd-edge-rework: #d0d4dc;
   --wd-legend-ink: #c4c7ce;
-  --mr-zone-bg: #2b2d31;
-  --mr-zone-border: #4a4d54;
-  --mr-zone-title: #e8e9ec;
-  --mr-zone-sub: #c4c7ce;
 }
 
 .workflow-canvas {
@@ -959,6 +1005,24 @@ p.ant-typography {
   color: var(--color-text-muted);
 }
 
+.workflow-raster {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.wf-wiki-note {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  max-width: 70ch;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-4);
+  margin-top: var(--space-8);
+}
+
 .workflow-steps {
   margin: 0 0 8px;
   padding-left: 20px;
@@ -982,49 +1046,4 @@ p.ant-typography {
 
 .workflow-gate .ant-card-meta-description {
   color: var(--color-text-muted);
-}
-
-/* Model routing & tailnet diagram (shares .workflow-diagram tokens and light/dark theme). */
-.mr-zone-box {
-  fill: var(--mr-zone-bg);
-  stroke: var(--mr-zone-border);
-  stroke-width: 1.5;
-  stroke-dasharray: 5 4;
-}
-
-.mr-zone-title {
-  fill: var(--mr-zone-title);
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.mr-zone-sub {
-  fill: var(--mr-zone-sub);
-  font-family: var(--font-body);
-  font-size: 10px;
-  font-weight: 500;
-}
-
-.mr-edge-label {
-  fill: var(--wd-legend-ink);
-  font-family: var(--font-body);
-  font-size: 10.5px;
-  font-weight: 600;
-}
-
-.mr-row-label {
-  fill: var(--wd-node-ink);
-  font-family: var(--font-body);
-  font-size: 10.5px;
-  font-weight: 700;
-}
-
-.mr-row-model {
-  fill: var(--wd-node-sub);
-  font-family: var(--font-body);
-  font-size: 10.5px;
-  font-weight: 500;
 }

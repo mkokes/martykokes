@@ -2,14 +2,38 @@ import { Card, Typography } from "antd";
 import Section from "../components/Section";
 import CardGrid from "../components/CardGrid";
 import InteractiveCard from "../components/InteractiveCard";
-import ModelRoutingDiagram from "../components/ModelRoutingDiagram";
 import WorkflowDiagram from "../components/WorkflowDiagram";
-import { crew, decisions, gates, stages, workflowIntro, workflowOutro } from "../data/workflow";
+import tailnetRig from "../assets/workflow/tailnet-rig.png";
+import {
+  crew,
+  decisions,
+  gates,
+  stages,
+  workflowHero,
+  workflowIntro,
+  workflowOutro,
+  workflowWikiNote,
+} from "../data/workflow";
 
 export default function Workflow() {
   return (
     <>
-      <Typography.Title level={1}>How I build with a crew of agents</Typography.Title>
+      <header className="wf-hero">
+        <p className="wf-eyebrow">{workflowHero.eyebrow}</p>
+        <Typography.Title level={1}>How I build with a crew of agents</Typography.Title>
+        <Typography.Paragraph className="wf-thesis">{workflowHero.thesis}</Typography.Paragraph>
+        <ul className="wf-proof">
+          {workflowHero.proof.map((item, index) => (
+            <li
+              key={item}
+              className={index === 0 ? "wf-proof-pill wf-proof-pill--accent" : "wf-proof-pill"}
+            >
+              <span className="wf-proof-dot" aria-hidden="true" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </header>
       {workflowIntro.map((p) => (
         <Typography.Paragraph key={p} className="lead">
           {p}
@@ -98,12 +122,15 @@ export default function Workflow() {
           Why the models differ
         </Typography.Title>
         <figure className="workflow-figure">
-          <ModelRoutingDiagram />
+          <img
+            className="workflow-raster"
+            src={tailnetRig}
+            alt="Nothing is exposed to the internet: the phone and the model server are nodes on a Tailscale tailnet, and only the workstation calls out — to OpenRouter for cloud models, which broadcasts every call to Langfuse."
+          />
           <figcaption>
-            How requests route across the tailnet: seven cloud-primary bots hit OpenRouter first and
-            fail over through the Server to local Ollama; Sideshow runs that chain in reverse.
-            OpenRouter's Broadcast sends every model call to Langfuse, so the traces cover the whole
-            fleet rather than one agent.
+            Nothing is exposed to the internet. The phone and the model server are two nodes on one
+            Tailscale tailnet; the workstation is the only machine that calls out — to OpenRouter
+            for cloud models, which broadcasts every call to Langfuse.
           </figcaption>
         </figure>
         {decisions.map((d) => (
@@ -122,6 +149,7 @@ export default function Workflow() {
             {p}
           </Typography.Paragraph>
         ))}
+        <p className="wf-wiki-note">{workflowWikiNote}</p>
       </Section>
     </>
   );

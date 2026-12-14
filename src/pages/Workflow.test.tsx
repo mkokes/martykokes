@@ -1,13 +1,27 @@
 import { render, screen, within } from "@testing-library/react";
-import { crew, decisions, gates, stages, workflowIntro, workflowOutro } from "../data/workflow";
+import {
+  crew,
+  decisions,
+  gates,
+  stages,
+  workflowHero,
+  workflowIntro,
+  workflowOutro,
+  workflowWikiNote,
+} from "../data/workflow";
 import Workflow from "./Workflow";
 
 describe("Workflow", () => {
-  it("shows the intro paragraphs", () => {
+  it("shows the hero with its thesis and proof strip", () => {
     render(<Workflow />);
     expect(
       screen.getByRole("heading", { level: 1, name: "How I build with a crew of agents" }),
     ).toBeInTheDocument();
+    expect(screen.getByText(workflowHero.eyebrow)).toBeInTheDocument();
+    expect(screen.getByText(workflowHero.thesis)).toBeInTheDocument();
+    for (const proof of workflowHero.proof) {
+      expect(screen.getByText(proof)).toBeInTheDocument();
+    }
     for (const p of workflowIntro) {
       expect(screen.getByText(p)).toBeInTheDocument();
     }
@@ -47,23 +61,24 @@ describe("Workflow", () => {
     }
   });
 
-  it("explains the model decisions and routing diagram", () => {
+  it("explains the model decisions and the tailnet architecture diagram", () => {
     render(<Workflow />);
     const section = screen.getByRole("region", { name: "Why the models differ" });
     const diagram = within(section).getByRole("img");
-    expect(diagram).toHaveAttribute("aria-label", expect.stringContaining("Model routing"));
+    expect(diagram).toHaveAttribute("alt", expect.stringContaining("Tailscale tailnet"));
     for (const d of decisions) {
       expect(within(section).getByText(d.title)).toBeInTheDocument();
       expect(within(section).getByText(d.text)).toBeInTheDocument();
     }
   });
 
-  it("closes with the outage story", () => {
+  it("closes with the outage story and the runbook note", () => {
     render(<Workflow />);
     const section = screen.getByRole("region", { name: "When it breaks" });
     expect(screen.getByRole("heading", { level: 2, name: "When it breaks" })).toBeInTheDocument();
     for (const p of workflowOutro) {
       expect(within(section).getByText(p)).toBeInTheDocument();
     }
+    expect(within(section).getByText(workflowWikiNote)).toBeInTheDocument();
   });
 });

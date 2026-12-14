@@ -13,11 +13,25 @@ import rubberDuckyAvatar from "../assets/workflow/avatars/rubber-ducky.webp";
 import scoutAvatar from "../assets/workflow/avatars/scout.webp";
 import sideshowAvatar from "../assets/workflow/avatars/sideshow.webp";
 
+export interface WorkflowHero {
+  eyebrow: string;
+  thesis: string;
+  proof: string[];
+}
+
+export const workflowHero: WorkflowHero = {
+  eyebrow: "Agentic workflow · live fleet",
+  thesis:
+    "I talk to one agent on my phone or Slack. Eight specialists spec, design, build, QA and audit the work — and two decisions still belong to me.",
+  proof: ["8 named agents", "2 human gates", "Self-hosted M4000 offload"],
+};
+
 export const workflowIntro = [
   "My day-to-day looks different from most frontend engineers': I ship with a persistent crew of AI agents. Each one has a name, a defined role, its own memory of our projects, and a model chosen for the job it does — not one big model doing everything badly.",
-  "I talk to one of them, on my phone or Slack. It routes the work. Specs get written, designs get contracted, code gets built, tested, audited and merged — and two decisions stay mine no matter what.",
-  "This is the tour. The full runbook — ticket anatomy, board rules, routing labels — stays in my wiki; what's below is what it feels like from the outside.",
 ];
+
+export const workflowWikiNote =
+  "The full runbook — ticket anatomy, board rules, routing labels — stays in my wiki. What's above is what it feels like from the outside.";
 
 export interface CrewMember {
   name: string;
@@ -83,7 +97,7 @@ export const crew: CrewMember[] = [
     model: "DeepSeek V4.1 Flash",
     avatar: scoutAvatar,
     description:
-      "Answers the questions the other five would otherwise guess at: what already exists, what the docs actually say, who else does this — cited, not invented.",
+      "Answers the questions the rest of the crew would otherwise guess at: what already exists, what the docs actually say, who else does this — cited, not invented.",
   },
   {
     name: "Sideshow",
@@ -259,17 +273,4 @@ export const diagramNodes: DiagramNode[] = [
   { id: "build", lane: "cody", title: "Build", sub: "tests · PR", left: 616 },
   { id: "qa", lane: "mantis", title: "QA", sub: "preview run", left: 750 },
   { id: "audit", lane: "rev", title: "Audit", sub: "diff audit", left: 844 },
-];
-
-export interface RoutingBotGroup {
-  bots: string;
-  model: string;
-}
-
-export const routingCloudGroups: RoutingBotGroup[] = [
-  { bots: "Sauron · Scout", model: "DeepSeek V4.1 Flash" },
-  { bots: "Rubber Ducky · Cody", model: "DeepSeek V4 Pro" },
-  { bots: "Picasso", model: "Gemini 4 Hydrogen" },
-  { bots: "Mantis", model: "Gemini 3.8 Flash" },
-  { bots: "Rev", model: "GLM 5.4" },
 ];
