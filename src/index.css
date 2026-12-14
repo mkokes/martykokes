@@ -776,6 +776,10 @@ p.ant-typography {
   --wd-edge: #242424;
   --wd-edge-rework: #6e6e6e;
   --wd-legend-ink: #5b5b5b;
+  --mr-zone-bg: #e8e9ec;
+  --mr-zone-border: #c8cbd0;
+  --mr-zone-title: #2b2d31;
+  --mr-zone-sub: #3e4147;
 }
 
 :root[data-theme="dark"] .workflow-diagram {
@@ -785,6 +789,10 @@ p.ant-typography {
   --wd-edge: #ffffff;
   --wd-edge-rework: #d0d4dc;
   --wd-legend-ink: #c4c7ce;
+  --mr-zone-bg: #2b2d31;
+  --mr-zone-border: #4a4d54;
+  --mr-zone-title: #e8e9ec;
+  --mr-zone-sub: #c4c7ce;
 }
 
 .workflow-canvas {
@@ -974,4 +982,63 @@ p.ant-typography {
 
 .workflow-gate .ant-card-meta-description {
   color: var(--color-text-muted);
+}
+
+/* Model routing & tailnet diagram (shares .workflow-diagram tokens and light/dark theme). */
+.mr-zone-box {
+  fill: var(--mr-zone-bg);
+  stroke: var(--mr-zone-border);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.mr-zone-title {
+  fill: var(--mr-zone-title);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.mr-zone-sub {
+  fill: var(--mr-zone-sub);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.mr-edge-label {
+  fill: var(--wd-legend-ink);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.mr-row-label {
+  fill: var(--wd-node-ink);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.mr-row-model {
+  fill: var(--wd-node-sub);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.mr-pill-bg {
+  fill: var(--wd-human-bg);
+  stroke: var(--wd-node-border);
+  stroke-width: 1.5;
+}
+
+.mr-pill-ink {
+  fill: var(--wd-human-ink);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-anchor: middle;
 }

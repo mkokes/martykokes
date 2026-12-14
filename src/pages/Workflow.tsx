@@ -2,6 +2,7 @@ import { Card, Typography } from "antd";
 import Section from "../components/Section";
 import CardGrid from "../components/CardGrid";
 import InteractiveCard from "../components/InteractiveCard";
+import ModelRoutingDiagram from "../components/ModelRoutingDiagram";
 import WorkflowDiagram from "../components/WorkflowDiagram";
 import { crew, decisions, gates, stages, workflowIntro, workflowOutro } from "../data/workflow";
 
@@ -96,6 +97,14 @@ export default function Workflow() {
         <Typography.Title level={2} id="model-choices">
           Why the models differ
         </Typography.Title>
+        <figure className="workflow-figure">
+          <ModelRoutingDiagram />
+          <figcaption>
+            How requests route across the tailnet: seven cloud-primary bots hit OpenRouter first and
+            fail over through m4000-llm to local Ollama; Sideshow runs that chain in reverse.
+            OpenRouter Broadcasts Rev and Cody traces to Langfuse during the observability trial.
+          </figcaption>
+        </figure>
         {decisions.map((d) => (
           <Card key={d.title} className="soft-card workflow-gate">
             <Card.Meta title={d.title} description={d.text} />

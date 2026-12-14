@@ -88,10 +88,10 @@ export const crew: CrewMember[] = [
   {
     name: "Sideshow",
     role: "Offload",
-    model: "Qwen 3.5 9B, local",
+    model: "Qwen 2.5 7B · m4000-llm",
     avatar: sideshowAvatar,
     description:
-      "The intern: cron jobs, summaries, formatting. Runs on my GPU, so it costs nothing.",
+      "The intern: cron jobs, summaries, formatting. Runs on my dedicated Quadro M4000 llama.cpp box over Tailscale, so it costs nothing.",
   },
 ];
 
@@ -189,11 +189,11 @@ export const decisions: Decision[] = [
   },
   {
     title: "The cheap work runs at home",
-    text: "Scheduled jobs and summarisation run on a local model, first. Cloud models only step in when the GPU is busy — that's how a hobby budget survives a real workload.",
+    text: "Scheduled jobs and summarisation run on a dedicated llama.cpp box (m4000-llm) over Tailscale, first — falling back to local Ollama and only touching cloud models when both are busy.",
   },
   {
     title: "Failover is part of the design",
-    text: "Every agent runs one cloud model with one local model behind it. If the provider fails — or the balance runs out — the turn degrades to slow, not dead. The fallback layer can't bill, which is the whole point.",
+    text: "Every agent runs a three-hop chain: OpenRouter cloud primary, then the m4000-llm llama.cpp server over Tailscale, then local Ollama (with Sideshow running that chain in reverse). If a provider fails — or the balance runs out — the turn degrades to slow, not dead.",
   },
 ];
 
@@ -254,4 +254,18 @@ export const diagramNodes: DiagramNode[] = [
   { id: "build", lane: "cody", title: "Build", sub: "tests · PR", left: 616 },
   { id: "qa", lane: "mantis", title: "QA", sub: "preview run", left: 750 },
   { id: "audit", lane: "rev", title: "Audit", sub: "diff audit", left: 844 },
+];
+
+export interface RoutingBotGroup {
+  bots: string;
+  model: string;
+  langfuseTrial?: boolean;
+}
+
+export const routingCloudGroups: RoutingBotGroup[] = [
+  { bots: "Hermes · Scout", model: "DeepSeek V4.1 Flash" },
+  { bots: "Rubber Ducky · Cody", model: "DeepSeek V4 Pro", langfuseTrial: true },
+  { bots: "Picasso", model: "Gemini 4 Hydrogen" },
+  { bots: "Mantis", model: "Gemini 3.8 Flash" },
+  { bots: "Rev", model: "GLM 5.4", langfuseTrial: true },
 ];
