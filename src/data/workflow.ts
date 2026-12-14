@@ -19,6 +19,14 @@ export const crewIntro =
 export const workflowWikiNote =
   "The full runbook — ticket anatomy, board rules, routing labels — stays in my wiki. What's above is what it feels like from the outside.";
 
+/**
+ * Caption for the tailnet architecture figure. Content lives here, not in the page
+ * (AGENTS.md): the drawing itself is a decorative raster, so this string is also its
+ * only text alternative — say what the diagram shows, not that a diagram is there.
+ */
+export const tailnetDiagramCaption =
+  "Nothing is exposed to the internet. The phone runs the Hermes web client and reaches the workstation over the Tailscale tailnet (WireGuard), over HTTPS. The workstation runs the gateway and eight agent profiles. It asks the model server for local inference — llama.cpp serving Qwen 2.5 7B — and calls OpenRouter on the internet for cloud models. OpenRouter broadcasts a copy of every call to Langfuse for traces and cost. Dashed lines are copies of a call, not a call of their own.";
+
 export interface CrewMember {
   name: string;
   role: string;

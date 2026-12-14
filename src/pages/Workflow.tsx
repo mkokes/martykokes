@@ -11,6 +11,7 @@ import {
   decisions,
   gates,
   stages,
+  tailnetDiagramCaption,
   workflowHero,
   workflowOutro,
   workflowWikiNote,
@@ -138,14 +139,7 @@ export default function Workflow() {
               aria-hidden="true"
             />
           </div>
-          <figcaption>
-            Nothing is exposed to the internet. The phone runs the Hermes web client and reaches the
-            workstation over the Tailscale tailnet (WireGuard), over HTTPS. The workstation runs the
-            gateway and eight agent profiles. It asks the model server for local inference —
-            llama.cpp serving Qwen 2.5 7B — and calls OpenRouter on the internet for cloud models.
-            OpenRouter broadcasts a copy of every call to Langfuse for traces and cost. Dashed lines
-            are copies of a call, not a call of their own.
-          </figcaption>
+          <figcaption>{tailnetDiagramCaption}</figcaption>
         </figure>
         {decisions.map((d) => (
           <Card key={d.title} className="soft-card workflow-gate">

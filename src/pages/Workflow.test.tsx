@@ -5,6 +5,7 @@ import {
   decisions,
   gates,
   stages,
+  tailnetDiagramCaption,
   workflowHero,
   workflowOutro,
   workflowWikiNote,
@@ -71,7 +72,7 @@ describe("Workflow", () => {
     // The diagram ships as two decorative rasters (light + dark). Neither carries an alt,
     // so no image is exposed and the figcaption is the only text alternative — restoring
     // an alt or dropping the caption breaks one of these two assertions.
-    expect(within(section).getByText(/Nothing is exposed to the internet/)).toBeInTheDocument();
+    expect(within(section).getByText(tailnetDiagramCaption)).toBeInTheDocument();
     expect(within(section).queryAllByRole("img")).toHaveLength(0);
     expect(section.querySelectorAll("img")).toHaveLength(2);
     for (const d of decisions) {
