@@ -20,12 +20,17 @@ export const workflowWikiNote =
   "The full runbook — ticket anatomy, board rules, routing labels — stays in my wiki. What's above is what it feels like from the outside.";
 
 /**
- * Caption for the tailnet architecture figure. Content lives here, not in the page
- * (AGENTS.md): the drawing itself is a decorative raster, so this string is also its
- * only text alternative — say what the diagram shows, not that a diagram is there.
+ * Prose under the "How it runs" heading. It lives above the drawing and is the figure's
+ * text equivalent — the rasters are decorative rasters with no alt, so this paragraph has
+ * to carry the meaning on its own: name the transport, the machines, the one egress, and
+ * what the dashed edges mean.
  */
+export const tailnetDiagramProse =
+  "Nothing is exposed to the internet. The phone runs the Hermes web client and reaches the workstation over the Tailscale tailnet — WireGuard, over HTTPS. The workstation runs the gateway and all eight agent profiles. It asks the model server for local inference, llama.cpp serving Qwen 2.5 7B, and calls OpenRouter on the internet for cloud models. OpenRouter broadcasts a copy of every call to Langfuse for traces and cost, so the tracing covers the whole fleet without a line of per-agent wiring. Dashed lines are copies of a call, not calls of their own.";
+
+/** One line under the drawing. The paragraph above it carries the full explanation. */
 export const tailnetDiagramCaption =
-  "Nothing is exposed to the internet. The phone runs the Hermes web client and reaches the workstation over the Tailscale tailnet (WireGuard), over HTTPS. The workstation runs the gateway and eight agent profiles. It asks the model server for local inference — llama.cpp serving Qwen 2.5 7B — and calls OpenRouter on the internet for cloud models. OpenRouter broadcasts a copy of every call to Langfuse for traces and cost. Dashed lines are copies of a call, not a call of their own.";
+  "Only the workstation leaves the tailnet, and only for model calls — the dashed line is the copy of each call sent to Langfuse.";
 
 export interface CrewMember {
   name: string;
