@@ -6,6 +6,7 @@ import {
   gates,
   stages,
   tailnetDiagramCaption,
+  tailnetDiagramProse,
   workflowHero,
   workflowOutro,
   workflowWikiNote,
@@ -66,19 +67,36 @@ describe("Workflow", () => {
     }
   });
 
-  it("explains the model decisions and the tailnet architecture diagram", () => {
+  it("explains the model decisions", () => {
     render(<Workflow />);
     const section = screen.getByRole("region", { name: "Why the models differ" });
-    // The diagram ships as two decorative rasters (light + dark). Neither carries an alt,
-    // so no image is exposed and the figcaption is the only text alternative — restoring
-    // an alt or dropping the caption breaks one of these two assertions.
-    expect(within(section).getByText(tailnetDiagramCaption)).toBeInTheDocument();
-    expect(within(section).queryAllByRole("img")).toHaveLength(0);
-    expect(section.querySelectorAll("img")).toHaveLength(2);
     for (const d of decisions) {
       expect(within(section).getByText(d.title)).toBeInTheDocument();
       expect(within(section).getByText(d.text)).toBeInTheDocument();
     }
+  });
+
+  it("shows the architecture under its own heading, with the prose above the drawing", () => {
+    render(<Workflow />);
+    const section = screen.getByRole("region", {
+      name: "How it runs: phone, workstation, server",
+    });
+    // The prose is the figure's text equivalent, and it must come before the drawings.
+    expect(within(section).getByText(tailnetDiagramProse)).toBeInTheDocument();
+    // The short caption sits with the figure, below the drawing.
+    expect(within(section).getByText(tailnetDiagramCaption)).toBeInTheDocument();
+    const prose = section.querySelector("p");
+    const firstImg = section.querySelector("img");
+    expect(prose).not.toBeNull();
+    expect(firstImg).not.toBeNull();
+    expect(
+      prose!.compareDocumentPosition(firstImg!) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    // Two rasters, neither exposed as an image — the paragraph carries the meaning.
+    expect(section.querySelectorAll("img")).toHaveLength(2);
+    expect(within(section).queryAllByRole("img")).toHaveLength(0);
+    // The old routing diagram must not reappear here.
+    expect(section.querySelectorAll("svg")).toHaveLength(0);
   });
 
   it("closes with the outage story and the runbook note", () => {

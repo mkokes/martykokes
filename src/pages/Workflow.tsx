@@ -12,6 +12,7 @@ import {
   gates,
   stages,
   tailnetDiagramCaption,
+  tailnetDiagramProse,
   workflowHero,
   workflowOutro,
   workflowWikiNote,
@@ -100,28 +101,14 @@ export default function Workflow() {
         </ol>
       </Section>
 
-      <Section labelledBy="in-the-loop">
-        <Typography.Title level={2} id="in-the-loop">
-          Where I stay in the loop
+      <Section labelledBy="how-it-runs">
+        <Typography.Title level={2} id="how-it-runs">
+          How it runs: phone, workstation, server
         </Typography.Title>
-        <p className="section-intro">
-          The agents run almost everything, because almost everything is verifiable. The decisions
-          that can't be verified by a test stay mine:
-        </p>
-        {gates.map((g) => (
-          <Card key={g.title} className="soft-card workflow-gate">
-            <Card.Meta title={g.title} description={g.text} />
-          </Card>
-        ))}
-      </Section>
-
-      <Section labelledBy="model-choices">
-        <Typography.Title level={2} id="model-choices">
-          Why the models differ
-        </Typography.Title>
+        {/* The prose under this heading is the diagram's text equivalent, which is why the
+            rasters themselves carry no alt: say what the picture shows, then show it. */}
+        <p className="section-intro">{tailnetDiagramProse}</p>
         <figure className="workflow-figure">
-          {/* Decorative: the figcaption below is the text equivalent, and two images
-              with the same alt would be announced twice. */}
           <div className="workflow-canvas">
             <img
               className="workflow-raster workflow-raster-light"
@@ -141,6 +128,27 @@ export default function Workflow() {
           </div>
           <figcaption>{tailnetDiagramCaption}</figcaption>
         </figure>
+      </Section>
+
+      <Section labelledBy="in-the-loop">
+        <Typography.Title level={2} id="in-the-loop">
+          Where I stay in the loop
+        </Typography.Title>
+        <p className="section-intro">
+          The agents run almost everything, because almost everything is verifiable. The decisions
+          that can't be verified by a test stay mine:
+        </p>
+        {gates.map((g) => (
+          <Card key={g.title} className="soft-card workflow-gate">
+            <Card.Meta title={g.title} description={g.text} />
+          </Card>
+        ))}
+      </Section>
+
+      <Section labelledBy="model-choices">
+        <Typography.Title level={2} id="model-choices">
+          Why the models differ
+        </Typography.Title>
         {decisions.map((d) => (
           <Card key={d.title} className="soft-card workflow-gate">
             <Card.Meta title={d.title} description={d.text} />

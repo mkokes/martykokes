@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- A Tailscale architecture diagram on `/workflow`, replacing the old model-routing SVG: phone (Hermes web client), workstation (gateway + 8 profiles) and model server (llama.cpp) inside one tailnet boundary, with the single egress to OpenRouter and OpenRouter's Broadcast to Langfuse. Built with the `diagram-design` skill in the Kokes skin, shipped as light **and** dark rasters selected by theme.
+- A Tailscale architecture diagram on `/workflow` in its own "How it runs: phone, workstation, server" section (after the pipeline), with the explanation as prose under the heading and a one-line caption under the drawing: phone (Hermes web client), workstation (gateway + 8 profiles) and model server (llama.cpp) inside one tailnet boundary, with the single egress to OpenRouter and OpenRouter's Broadcast to Langfuse. Built with the `diagram-design` skill in the Kokes skin, shipped as light **and** dark rasters selected by theme. Replaces the old model-routing SVG.
 - A "How I build with a crew of agents" page at `/workflow`: the AI-agent development workflow in show-and-tell form — the seven-agent crew with their models, the eight-stage pipeline (with the swimlane diagram), the two human gates, why each model was chosen, and the first outage story. Linked from the header and mobile menu as "Workflow".
 
 - Scout joins the crew as the research agent: cited answers to the questions the other five would otherwise guess at (what already exists, what the docs say, who else does this). New Scout avatar on the crew card.
