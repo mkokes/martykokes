@@ -204,6 +204,7 @@ export const decisions: Decision[] = [
 export const workflowOutro = [
   "This crew broke on its first real day: a provider's spend cap tripped mid-session and the fallback was pointed at a route with no credentials, so the turn died after three retries. The fix was one line per agent — and the failure mode now lives in the runbook next to the fix.",
   "That's the loop I actually like. The agents ship the features; when they break something, the postmortem is written before the next ticket starts.",
+  "And this is the part I didn't expect: the process improves itself. A postmortem doesn't only produce a code fix, it produces a rule — and the rule gets written into the crew's own instructions, in one place, so every agent loads it on the next turn. “Never assume the fallback route has credentials” started as an outage. “Check a model name against the live config before it goes on a page” started as a stale line on this page. Several of the guardrails above exist because something broke without them.",
 ];
 
 /** One lane of the pipeline diagram: the owner, its avatar, and the steps it owns. */
