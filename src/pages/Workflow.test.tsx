@@ -47,9 +47,11 @@ describe("Workflow", () => {
     }
   });
 
-  it("explains the model decisions", () => {
+  it("explains the model decisions and routing diagram", () => {
     render(<Workflow />);
     const section = screen.getByRole("region", { name: "Why the models differ" });
+    const diagram = within(section).getByRole("img");
+    expect(diagram).toHaveAttribute("aria-label", expect.stringContaining("Model routing"));
     for (const d of decisions) {
       expect(within(section).getByText(d.title)).toBeInTheDocument();
       expect(within(section).getByText(d.text)).toBeInTheDocument();
