@@ -5,7 +5,7 @@
  */
 
 import codyAvatar from "../assets/workflow/avatars/cody.webp";
-import hermesAvatar from "../assets/workflow/avatars/hermes.webp";
+import sauronAvatar from "../assets/workflow/avatars/sauron.webp";
 import mantisAvatar from "../assets/workflow/avatars/mantis.webp";
 import picassoAvatar from "../assets/workflow/avatars/picasso.webp";
 import revAvatar from "../assets/workflow/avatars/rev.webp";
@@ -30,10 +30,10 @@ export interface CrewMember {
 
 export const crew: CrewMember[] = [
   {
-    name: "Hermes",
+    name: "Sauron",
     role: "Orchestrator",
     model: "DeepSeek V4.1 Flash",
-    avatar: hermesAvatar,
+    avatar: sauronAvatar,
     description:
       "The front door. Takes requests from my phone or Slack, restates the ask, routes the work, owns the board and the wiki.",
   },
@@ -106,7 +106,7 @@ export const stages: Stage[] = [
   {
     step: "1",
     title: "Intake",
-    owner: "Hermes",
+    owner: "Sauron",
     text: "One sentence restating what I asked for, the questions that would make it wrong, and which kind of work this actually is — build, fix, review or research — before anything starts.",
   },
   {
@@ -212,7 +212,7 @@ export type DiagramLane =
   | { id: string; name: string; human: true };
 
 export const diagramLanes: DiagramLane[] = [
-  { id: "hermes", name: "Hermes", avatar: hermesAvatar },
+  { id: "sauron", name: "Sauron", avatar: sauronAvatar },
   { id: "ducky", name: "Rubber Ducky", avatar: rubberDuckyAvatar },
   { id: "marty", name: "Marty", human: true },
   { id: "picasso", name: "Picasso", avatar: picassoAvatar },
@@ -234,8 +234,8 @@ export interface DiagramNode {
 }
 
 export const diagramNodes: DiagramNode[] = [
-  { id: "intake", lane: "hermes", title: "Intake", sub: "restate · route", left: 14 },
-  { id: "close", lane: "hermes", title: "Close", sub: "merge · done", left: 844 },
+  { id: "intake", lane: "sauron", title: "Intake", sub: "restate · route", left: 14 },
+  { id: "close", lane: "sauron", title: "Close", sub: "merge · done", left: 844 },
   { id: "spec", lane: "ducky", title: "Spec", sub: "gap analysis", left: 172 },
   { id: "plan", lane: "ducky", title: "Plan", sub: "tickets · gates", left: 320 },
   {
@@ -266,7 +266,7 @@ export interface RoutingBotGroup {
 }
 
 export const routingCloudGroups: RoutingBotGroup[] = [
-  { bots: "Hermes · Scout", model: "DeepSeek V4.1 Flash" },
+  { bots: "Sauron · Scout", model: "DeepSeek V4.1 Flash" },
   { bots: "Rubber Ducky · Cody", model: "DeepSeek V4 Pro" },
   { bots: "Picasso", model: "Gemini 4 Hydrogen" },
   { bots: "Mantis", model: "Gemini 3.8 Flash" },

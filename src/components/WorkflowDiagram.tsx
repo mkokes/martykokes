@@ -112,7 +112,7 @@ export default function WorkflowDiagram() {
           className="workflow-svg"
           viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
           role="img"
-          aria-label="Swimlane diagram of the agent pipeline: Hermes, Rubber Ducky, Marty, Picasso, Cody, Mantis and Rev across eight stages. Solid arrows hand work to the next owner; dashed arrows are rework, returning a rejected plan to the planner and QA defects and audit findings to the builder."
+          aria-label="Swimlane diagram of the agent pipeline: Sauron, Rubber Ducky, Marty, Picasso, Cody, Mantis and Rev across eight stages. Solid arrows hand work to the next owner; dashed arrows are rework, returning a rejected plan to the planner and QA defects and audit findings to the builder."
         >
           <defs>
             <pattern id="wd-grid" width="112" height={LANE_H} patternUnits="userSpaceOnUse">

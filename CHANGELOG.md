@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The orchestrator is **Sauron** on the `/workflow` page (and in the swimlane diagram's lane labels and screen-reader text), matching the agent's actual name. "Hermes" is the software it runs on; the card had been using the software's name for the agent. Avatar asset renamed to `sauron.webp`.
 - Re-optimised the crew's models for cost and independent review: cloud inference now runs entirely through OpenRouter with one local model behind each agent, so a provider outage — or an empty balance — degrades to slow instead of dead. Cody is on DeepSeek V4 Pro, Rev on GLM 5.4 (deliberately a different model family from the one writing the code), Picasso on Gemini 4 Hydrogen, Mantis on Gemini 3.8 Flash, and Rubber Ducky on DeepSeek V4 Pro.
 - Removed Hermitic from the home page's "What I'm working on now" section — the Android client is no longer being pursued.
 - Rebuilt the `/workflow` pipeline figure as a live swimlane diagram rather than a screenshot: it scales to the page, follows the light/dark theme, and labels each owner's lane with their avatar. The crew cards on the same page show those avatars too.
