@@ -1,11 +1,11 @@
 import { render, screen, within } from "@testing-library/react";
 import {
   crew,
+  crewIntro,
   decisions,
   gates,
   stages,
   workflowHero,
-  workflowIntro,
   workflowOutro,
   workflowWikiNote,
 } from "../data/workflow";
@@ -22,9 +22,9 @@ describe("Workflow", () => {
     for (const proof of workflowHero.proof) {
       expect(screen.getByText(proof)).toBeInTheDocument();
     }
-    for (const p of workflowIntro) {
-      expect(screen.getByText(p)).toBeInTheDocument();
-    }
+    // The crew intro moved to sit with the crew, not above the fold — the page must not open twice.
+    const crewSection = screen.getByRole("region", { name: "Meet the crew" });
+    expect(within(crewSection).getByText(crewIntro)).toBeInTheDocument();
   });
 
   it("shows a card for every crew member", () => {
@@ -64,8 +64,10 @@ describe("Workflow", () => {
   it("explains the model decisions and the tailnet architecture diagram", () => {
     render(<Workflow />);
     const section = screen.getByRole("region", { name: "Why the models differ" });
-    const diagram = within(section).getByRole("img");
-    expect(diagram).toHaveAttribute("alt", expect.stringContaining("Tailscale tailnet"));
+    // The diagram ships as two decorative rasters (light + dark); the figcaption is the
+    // text equivalent, so assert the prose rather than an alt attribute.
+    expect(within(section).getByText(/Nothing is exposed to the internet/)).toBeInTheDocument();
+    expect(section.querySelectorAll("img").length).toBe(2);
     for (const d of decisions) {
       expect(within(section).getByText(d.title)).toBeInTheDocument();
       expect(within(section).getByText(d.text)).toBeInTheDocument();

@@ -1014,6 +1014,20 @@ p.ant-typography {
   box-shadow: var(--shadow-md);
 }
 
+/* The diagram ships in two skins: it is a raster, so it cannot inherit theme tokens.
+   Show the one matching the resolved theme. */
+.workflow-raster-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .workflow-raster-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .workflow-raster-dark {
+  display: block;
+}
+
 .wf-wiki-note {
   font-size: var(--text-sm);
   color: var(--color-text-muted);

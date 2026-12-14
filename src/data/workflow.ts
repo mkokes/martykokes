@@ -26,9 +26,8 @@ export const workflowHero: WorkflowHero = {
   proof: ["8 named agents", "2 human gates", "Self-hosted M4000 offload"],
 };
 
-export const workflowIntro = [
-  "My day-to-day looks different from most frontend engineers': I ship with a persistent crew of AI agents. Each one has a name, a defined role, its own memory of our projects, and a model chosen for the job it does — not one big model doing everything badly.",
-];
+export const crewIntro =
+  "My day-to-day looks different from most frontend engineers': I ship with a persistent crew of AI agents. Each one has a name, a defined role, its own memory of our projects, and a model chosen for the job it does — not one big model doing everything badly.";
 
 export const workflowWikiNote =
   "The full runbook — ticket anatomy, board rules, routing labels — stays in my wiki. What's above is what it feels like from the outside.";

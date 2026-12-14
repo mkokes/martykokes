@@ -4,13 +4,14 @@ import CardGrid from "../components/CardGrid";
 import InteractiveCard from "../components/InteractiveCard";
 import WorkflowDiagram from "../components/WorkflowDiagram";
 import tailnetRig from "../assets/workflow/tailnet-rig.png";
+import tailnetRigDark from "../assets/workflow/tailnet-rig-dark.png";
 import {
   crew,
+  crewIntro,
   decisions,
   gates,
   stages,
   workflowHero,
-  workflowIntro,
   workflowOutro,
   workflowWikiNote,
 } from "../data/workflow";
@@ -34,16 +35,12 @@ export default function Workflow() {
           ))}
         </ul>
       </header>
-      {workflowIntro.map((p) => (
-        <Typography.Paragraph key={p} className="lead">
-          {p}
-        </Typography.Paragraph>
-      ))}
 
       <Section labelledBy="the-crew">
         <Typography.Title level={2} id="the-crew">
           Meet the crew
         </Typography.Title>
+        <p className="section-intro">{crewIntro}</p>
         <CardGrid
           items={crew}
           getKey={(m) => m.name}
@@ -122,10 +119,14 @@ export default function Workflow() {
           Why the models differ
         </Typography.Title>
         <figure className="workflow-figure">
+          {/* Decorative: the figcaption below is the text equivalent, and two images
+              with the same alt would be announced twice. */}
+          <img className="workflow-raster workflow-raster-light" src={tailnetRig} alt="" />
           <img
-            className="workflow-raster"
-            src={tailnetRig}
-            alt="Nothing is exposed to the internet: the phone and the model server are nodes on a Tailscale tailnet, and only the workstation calls out — to OpenRouter for cloud models, which broadcasts every call to Langfuse."
+            className="workflow-raster workflow-raster-dark"
+            src={tailnetRigDark}
+            alt=""
+            aria-hidden="true"
           />
           <figcaption>
             Nothing is exposed to the internet. The phone and the model server are two nodes on one
