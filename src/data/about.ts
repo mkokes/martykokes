@@ -24,7 +24,7 @@ export const whatIDo: WhatIDo[] = [
   {
     title: "AI & agentic systems",
     description:
-      "Autonomous agent runtimes (Hermes Agent, OpenCode, Claude Code), local model inference with Ollama, and AI-accelerated workflows with Augment and Google AI Studio.",
+      "Autonomous agent runtimes (Hermes Agent, OpenCode, Claude Code), local model inference with Ollama and llama.cpp, and AI-accelerated workflows with Augment and Google AI Studio.",
     icon: "robot",
   },
   {

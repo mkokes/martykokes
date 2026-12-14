@@ -19,7 +19,7 @@ export default function ModelRoutingDiagram() {
           className="workflow-svg"
           viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
           role="img"
-          aria-label="Model routing and infrastructure diagram across the tailnet (tail1629db.ts.net): pixel-10-pro connects to marty-gaming-pc running the Hermes gateway and all eight profiles. Seven cloud-primary profiles route to OpenRouter first, then fall back to m4000-llm running llama.cpp (qwen2.5-7b-instruct) over Tailscale HTTPS, and finally to local Ollama. Sideshow routes to m4000-llm first, then local Ollama, then OpenRouter. OpenRouter Broadcasts traces to Langfuse in an active trial for Rev and Cody."
+          aria-label="Model routing and infrastructure diagram: pixel-10-pro connects to marty-gaming-pc running the Hermes gateway and all eight profiles. Seven cloud-primary profiles route to OpenRouter first, then fall back to m4000-llm running llama.cpp (qwen2.5-7b-instruct) over Tailscale HTTPS, and finally to local Ollama. Sideshow routes to m4000-llm first, then local Ollama, then OpenRouter."
         >
           <defs>
             <pattern id="mr-grid" width="112" height="96" patternUnits="userSpaceOnUse">
@@ -56,7 +56,7 @@ export default function ModelRoutingDiagram() {
           <g className="wd-node">
             <rect className="wd-node-box" x="24" y="24" width="300" height="64" rx="10" />
             <text className="wd-node-title" x="174" y="51">
-              pixel-10-pro · 100.65.29.1
+              pixel-10-pro
             </text>
             <text className="wd-node-sub" x="174" y="69">
               Telegram · Slack · Android client
@@ -66,7 +66,7 @@ export default function ModelRoutingDiagram() {
           {/* Column 1: marty-gaming-pc gateway host */}
           <rect className="mr-zone-box" x="24" y="122" width="300" height="374" rx="12" />
           <text className="mr-zone-title" x="40" y="145">
-            marty-gaming-pc · 100.68.39.32
+            marty-gaming-pc
           </text>
           <text className="mr-zone-sub" x="40" y="161">
             Windows · Hermes gateway · 8 profiles
@@ -100,7 +100,7 @@ export default function ModelRoutingDiagram() {
               Sideshow (Offload)
             </text>
             <text className="wd-node-sub" x="174" y="388">
-              local-first · cron &amp; summaries
+              tailnet-first · cron &amp; summaries
             </text>
           </g>
 
@@ -125,7 +125,7 @@ export default function ModelRoutingDiagram() {
               openrouter.ai/api/v1 · &lt;profile&gt;-openrouter
             </text>
             <text className="wd-node-sub" x="586" y="213">
-              Shared OPENROUTER_API_KEY + extra_body.user
+              Shared OPENROUTER_API_KEY
             </text>
             <text className="wd-node-sub" x="586" y="233">
               Primary (7 bots) · Hop 2 fallback (Sideshow)
@@ -135,7 +135,7 @@ export default function ModelRoutingDiagram() {
           {/* Column 2: m4000-llm llama.cpp box */}
           <rect className="mr-zone-box" x="416" y="304" width="340" height="192" rx="12" />
           <text className="mr-zone-title" x="432" y="327">
-            m4000-llm · 100.124.111.17
+            m4000-llm
           </text>
           <text className="mr-zone-sub" x="432" y="343">
             Linux (llm-serve) · Quadro M4000 · tailnet-only
@@ -146,7 +146,7 @@ export default function ModelRoutingDiagram() {
               llama.cpp (llama-server)
             </text>
             <text className="wd-node-sub" x="586" y="401">
-              https://m4000-llm.tail1629db.ts.net → :8080
+              m4000-llm → :8080
             </text>
             <text className="wd-node-sub" x="586" y="420">
               qwen2.5-7b-instruct (Q4_K_M · 32K ctx)
@@ -156,21 +156,6 @@ export default function ModelRoutingDiagram() {
             </text>
             <text className="wd-node-sub" x="586" y="458">
               Key-gated /metrics (Prometheus)
-            </text>
-          </g>
-
-          {/* Column 3: Langfuse */}
-          <g className="wd-node">
-            <rect className="wd-node-box" x="848" y="148" width="302" height="118" rx="10" />
-            <text className="wd-node-title" x="1000" y="177">
-              Langfuse
-            </text>
-            <text className="wd-node-sub" x="1000" y="197">
-              OpenRouter Broadcast · traces &amp; cost
-            </text>
-            <rect className="mr-pill-bg" x="892" y="216" width="216" height="28" rx="6" />
-            <text className="mr-pill-ink" x="1000" y="234">
-              Trial active: Rev &amp; Cody
             </text>
           </g>
 
@@ -197,7 +182,7 @@ export default function ModelRoutingDiagram() {
               1. m4000-llm → 2. Ollama → 3. OpenRouter
             </text>
             <text className="mr-row-model" x="878" y="468">
-              Tailnet: tail1629db.ts.net
+              Tailnet
             </text>
           </g>
 
@@ -244,11 +229,7 @@ export default function ModelRoutingDiagram() {
             Hop 2 (Ollama)
           </text>
 
-          {/* OpenRouter -> Langfuse (Broadcast) */}
-          <path className="wd-edge-solid" d="M 756 207 H 845" markerEnd="url(#mr-arrow)" />
-          <text className="mr-edge-label" x="802" y="198" textAnchor="middle">
-            Broadcast
-          </text>
+          {/* OpenRouter -> Langfuse removed (not integrated) */}
         </svg>
       </div>
 
@@ -260,14 +241,14 @@ export default function ModelRoutingDiagram() {
         </span>
         <span className="workflow-legend-item">
           <span className="workflow-legend-swatch human" />
-          Active trial (Rev &amp; Cody)
+          Tailnet / remote
         </span>
         <span className="workflow-legend-item">
           <svg className="workflow-legend-line" viewBox="0 0 28 8" aria-hidden="true">
             <path className="wd-edge-solid" d="M 0 4 H 21" />
             <path className="wd-legend-arrow" d="M 21 1 L 27 4 L 21 7 z" />
           </svg>
-          Primary route / Broadcast
+          Primary route
         </span>
         <span className="workflow-legend-item">
           <svg className="workflow-legend-line" viewBox="0 0 28 8" aria-hidden="true">

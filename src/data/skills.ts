@@ -5,7 +5,7 @@ export const skills: Record<string, string[]> = {
     "Claude Code",
     "Augment AI",
     "Google AI Studio",
-    "Ollama (Local LLMs)",
+    "llama.cpp · Ollama (Local LLMs)",
     "Agent tool use & MCP",
     "Structured prompts & schemas",
   ],

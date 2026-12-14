@@ -259,13 +259,12 @@ export const diagramNodes: DiagramNode[] = [
 export interface RoutingBotGroup {
   bots: string;
   model: string;
-  langfuseTrial?: boolean;
 }
 
 export const routingCloudGroups: RoutingBotGroup[] = [
   { bots: "Hermes · Scout", model: "DeepSeek V4.1 Flash" },
-  { bots: "Rubber Ducky · Cody", model: "DeepSeek V4 Pro", langfuseTrial: true },
+  { bots: "Rubber Ducky · Cody", model: "DeepSeek V4 Pro" },
   { bots: "Picasso", model: "Gemini 4 Hydrogen" },
   { bots: "Mantis", model: "Gemini 3.8 Flash" },
-  { bots: "Rev", model: "GLM 5.4", langfuseTrial: true },
+  { bots: "Rev", model: "GLM 5.4" },
 ];

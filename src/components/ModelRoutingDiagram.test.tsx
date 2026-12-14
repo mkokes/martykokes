@@ -15,12 +15,10 @@ describe("ModelRoutingDiagram", () => {
     render(<ModelRoutingDiagram />);
     expect(screen.getByText(/pixel-10-pro/)).toBeInTheDocument();
     expect(screen.getByText(/marty-gaming-pc/)).toBeInTheDocument();
-    expect(screen.getByText(/m4000-llm · 100\.124\.111\.17/)).toBeInTheDocument();
+    expect(screen.getByText("m4000-llm → :8080")).toBeInTheDocument();
     expect(screen.getByText("OpenRouter")).toBeInTheDocument();
     expect(screen.getByText("llama.cpp (llama-server)")).toBeInTheDocument();
     expect(screen.getByText("Local Ollama")).toBeInTheDocument();
-    expect(screen.getByText("Langfuse")).toBeInTheDocument();
-    expect(screen.getByText("Trial active: Rev & Cody")).toBeInTheDocument();
 
     for (const group of routingCloudGroups) {
       expect(screen.getByText(group.bots)).toBeInTheDocument();
@@ -31,8 +29,8 @@ describe("ModelRoutingDiagram", () => {
   it("explains the legend", () => {
     render(<ModelRoutingDiagram />);
     expect(screen.getByText("Host / service")).toBeInTheDocument();
-    expect(screen.getByText("Active trial (Rev & Cody)")).toBeInTheDocument();
-    expect(screen.getByText("Primary route / Broadcast")).toBeInTheDocument();
+    expect(screen.getByText("Tailnet / remote")).toBeInTheDocument();
+    expect(screen.getByText("Primary route")).toBeInTheDocument();
     expect(screen.getByText("Fallback hop")).toBeInTheDocument();
   });
 });
