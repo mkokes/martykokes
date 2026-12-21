@@ -787,11 +787,12 @@ p.ant-typography {
   color: var(--color-text-muted);
 }
 
-/* The architecture prose introduces a full-width figure, so it runs the full column
-   instead of the 60ch cap `section-intro` applies to one-line intros — and it is body
-   copy, not a caption, so it uses the text colour rather than muted. */
+/* The architecture prose introduces a full-width figure. It is body copy rather than a
+   one-line intro, so it takes the text colour instead of muted and a wider measure than
+   `section-intro`'s 60ch — 75ch, ~76 characters per line, still well short of the full
+   1008px column. */
 .wf-architecture-prose {
-  max-width: none;
+  max-width: 75ch;
   color: var(--color-text);
   margin-bottom: var(--space-6);
 }
