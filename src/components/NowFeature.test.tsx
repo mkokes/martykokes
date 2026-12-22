@@ -1,12 +1,12 @@
 import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { now } from "../data/projects";
+import { now, type NowProject } from "../data/projects";
 import NowFeature from "./NowFeature";
 
-function renderNow() {
+function renderNow(projects?: NowProject[]) {
   return render(
     <MemoryRouter>
-      <NowFeature />
+      <NowFeature projects={projects} />
     </MemoryRouter>,
   );
 }
@@ -50,7 +50,7 @@ describe("NowFeature", () => {
 
   it("links to live sites where present, repos, and the projects page", () => {
     renderNow();
-    const siteLinks = screen.getAllByRole("link", { name: /Visit site/ });
+    const siteLinks = screen.queryAllByRole("link", { name: /Visit site/ });
     const projectsWithUrls = now.filter((p) => p.url);
     expect(siteLinks).toHaveLength(projectsWithUrls.length);
     for (const [i, project] of projectsWithUrls.entries()) {
@@ -70,5 +70,36 @@ describe("NowFeature", () => {
       "href",
       "/projects",
     );
+  });
+
+  it("shows no Visit site link when the featured project has no url", () => {
+    renderNow();
+    expect(screen.queryByRole("link", { name: /Visit site/ })).not.toBeInTheDocument();
+  });
+
+  it("shows a Visit site link when the featured project has a url", () => {
+    renderNow([{ ...now[0], url: "https://example.com" }]);
+    const link = screen.getByRole("link", { name: /Visit site/ });
+    expect(link).toHaveAttribute("href", "https://example.com");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
+  it("renders the project logo in place of the icon badge when logo is set", () => {
+    const { container } = renderNow([{ ...now[0], logo: "/laserbeakd-logo.svg" }]);
+    const logo = container.querySelector("img.now-logo");
+    expect(logo).toBeInTheDocument();
+    expect(logo).toHaveAttribute("src", "/laserbeakd-logo.svg");
+    expect(logo).toHaveAttribute("alt", "");
+    expect(container.querySelector(".icon-badge")).not.toBeInTheDocument();
+  });
+
+  it("falls back to the icon badge when logo is absent", () => {
+    const { logo: _logo, ...withoutLogo } = now[0];
+    const { container } = renderNow([withoutLogo]);
+    const badge = container.querySelector(".icon-badge");
+    expect(badge).toBeInTheDocument();
+    expect(badge?.querySelector("svg")).toBeInTheDocument();
+    expect(container.querySelector("img.now-logo")).not.toBeInTheDocument();
   });
 });

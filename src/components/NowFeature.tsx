@@ -7,22 +7,26 @@ import {
   RightOutlined,
 } from "@ant-design/icons";
 import { Link } from "react-router-dom";
-import { now } from "../data/projects";
+import { now, type NowProject } from "../data/projects";
 import Section from "./Section";
 import Pills from "./Pills";
 
-export default function NowFeature() {
+export default function NowFeature({ projects = now }: { projects?: NowProject[] } = {}) {
   return (
     <Section labelledBy="now">
       <Typography.Title level={2} id="now">
         What I'm working on now
       </Typography.Title>
-      {now.map((project) => (
+      {projects.map((project) => (
         <Card key={project.name} className="soft-card now-card">
           <div className="now-head">
-            <span className="icon-badge">
-              <CloudServerOutlined />
-            </span>
+            {project.logo ? (
+              <img className="now-logo" alt="" src={project.logo} />
+            ) : (
+              <span className="icon-badge">
+                <CloudServerOutlined />
+              </span>
+            )}
             <div>
               <Typography.Title level={3} style={{ margin: 0 }}>
                 {project.name} <span className="pill now-status">{project.status}</span>

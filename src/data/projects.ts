@@ -2,8 +2,10 @@ import casserollers from "../assets/projects/casserollers.webp";
 import dflResolutions from "../assets/projects/dfl-resolutions.webp";
 import fretomaton from "../assets/projects/fretomaton.webp";
 import hexcalculator from "../assets/projects/hexcalculator.webp";
+import laserbeakdLogo from "../assets/projects/laserbeakd-logo.svg";
 import marriage from "../assets/projects/marriage.webp";
 import martysgarage from "../assets/projects/martysgarage.webp";
+import receiptvault from "../assets/projects/receiptvault.webp";
 import segmentor from "../assets/projects/segmentor.webp";
 import soteriaModel from "../assets/projects/soteria-model.webp";
 import styleguideGenerator from "../assets/projects/styleguide-generator.webp";
@@ -22,6 +24,8 @@ export interface Project {
   /** Source repo. Omit when the repo is private. */
   repo?: string;
   image: string;
+  /** When set, the card shows a corner sash with this label. card-only — never on the detail page. */
+  status?: "in-progress";
 }
 
 export interface Link {
@@ -34,6 +38,8 @@ export interface NowProject {
   status: string;
   tagline: string;
   url?: string;
+  /** Optional project logo. When set, NowFeature renders it in place of the generic icon badge. */
+  logo?: string;
   story: string[];
   tech: string[];
   done: string[];
@@ -46,16 +52,6 @@ export const projectsIntro =
 
 // Ordered most technical first.
 export const projects: Project[] = [
-  {
-    slug: "marriage",
-    name: "Marriage",
-    blurb:
-      "The three-deck rummy of Dashain nights, rebuilt so family can play together wherever they are. Start a table, share a four-letter code, and you're in. Every house rule is configurable, and bots fill the empty seats.",
-    tech: ["React", "TypeScript", "Cloudflare Workers", "Durable Objects", "WebSockets", "PWA"],
-    url: "https://cards.martykokes.com",
-    repo: "https://github.com/mkokes/marriage",
-    image: marriage,
-  },
   {
     slug: "styleguide-generator",
     name: "Styleguide Generator",
@@ -75,6 +71,39 @@ export const projects: Project[] = [
     url: "https://segmentor.wouldbymarty.com",
     repo: "https://github.com/mkokes/segmentor",
     image: segmentor,
+  },
+  {
+    slug: "receiptvault",
+    name: "ReceiptVault",
+    blurb:
+      "Snap a paper receipt, get a searchable archive. A phone-first PWA backed by a serverless AWS stack — Textract reads the receipt, Lambda and Aurora Serverless v2 store the line items, and Cognito + S3/CloudFront keep everything secure and offline-resilient. Built as an end-to-end excuse to learn Terraform on a real AWS bill under $15 a month.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "PWA",
+      "AWS Lambda",
+      "API Gateway",
+      "Textract",
+      "Aurora Serverless v2",
+      "Cognito",
+      "S3 + CloudFront",
+      "Terraform",
+    ],
+    url: "https://receiptvault.martykokes.com",
+    repo: "https://github.com/mkokes/receiptvault-web",
+    image: receiptvault,
+    status: "in-progress",
+  },
+  {
+    slug: "marriage",
+    name: "Marriage",
+    blurb:
+      "The three-deck rummy of Dashain nights, rebuilt so family can play together wherever they are. Start a table, share a four-letter code, and you're in. Every house rule is configurable, and bots fill the empty seats.",
+    tech: ["React", "TypeScript", "Cloudflare Workers", "Durable Objects", "WebSockets", "PWA"],
+    url: "https://cards.martykokes.com",
+    repo: "https://github.com/mkokes/marriage",
+    image: marriage,
   },
   {
     slug: "dfl-resolutions",
@@ -168,39 +197,28 @@ export const projects: Project[] = [
 
 export const now: NowProject[] = [
   {
-    name: "ReceiptVault",
-    status: "Live",
-    tagline: "Snap a paper receipt, get a searchable archive.",
-    url: "https://receiptvault.martykokes.com",
+    name: "Laserbeakd",
+    status: "In development",
+    tagline: "A laser engraver controller that an AI agent can drive.",
+    logo: laserbeakdLogo,
     story: [
-      "ReceiptVault is a phone-first app for our household. Take a photo of a receipt (or several for a long one), and Amazon Textract pulls out the store, date, totals and line items into one shared archive we can search by store, date or amount.",
-      "Really it's my excuse to build a real serverless AWS stack from end to end, on a budget of under $15 a month. The database pauses when nobody's using it, nothing sits in a VPC, and every piece is defined in Terraform.",
+      "laserbeakd is a local device daemon that owns the GRBL serial port, the machine and material profiles, the job queue and the safety interlocks — and exposes everything to chat agents over MCP and to scripts over a local HTTP/JSON API. The user never leaves the chat: upload an image, and the agent processes it, shows a preview, and burns it after consent.",
+      "It is built for a Hanboost T1 Pro on my desk — a 55×55 mm diode laser running GRBL 1.1h. The daemon handles vector artwork (SVG) and raster images (Pillow dither / potrace vectorize), fits everything to the bed, clamps power and feed to the machine's limits, and keeps an append-only, hash-chained audit trail of every gated action. The beam never fires outside a prepared, validated job, and abort is always live.",
     ],
-    tech: [
-      "AWS Lambda",
-      "API Gateway",
-      "Textract",
-      "Aurora Serverless v2",
-      "Cognito",
-      "S3 + CloudFront",
-      "Terraform",
-      "React",
-      "TypeScript",
-      "Vite",
-      "PWA",
-    ],
+    tech: ["Python", "pyserial", "GRBL", "MCP", "JSON-RPC", "Pillow", "potrace", "platformdirs"],
     done: [
-      "Spec, data model & Terraform AWS stack",
-      "API, Textract worker & currency-aware parsing",
-      "Offline-resilient auth, sequential photo prep & upload queue",
-      "Dual capture, zoom/pan lightbox, review inbox & filtered archive",
-      "Deployed to AWS; 145 API & PWA tests passing",
+      "Daemon core with loopback JSON-RPC 2.0 socket; 151 tests passing on the fake-serial harness",
+      "MCP-over-stdio façade, loopback-only HTTP/JSON façade, CLI surface (serve, devices, grant)",
+      "SVG + raster artwork pipeline (Pillow dither / potrace vectorize) → fitted G-code + preview.png + preflight issue list",
+      "Safety model: read/design/machine access levels, single-use grants, stopped-sender watchdog, hash-chained audit.jsonl",
+      "Post-QA hardening: fail-closed G-code validation, agent self-elevation blocked, session cleanup on abrupt disconnect",
     ],
-    next: ["Merge & deploy offline/UX polish PRs", "End-to-end household testing"],
-    repos: [
-      { label: "API", url: "https://github.com/mkokes/receiptvault-api" },
-      { label: "Infrastructure", url: "https://github.com/mkokes/receiptvault-infra" },
-      { label: "Web", url: "https://github.com/mkokes/receiptvault-web" },
+    next: [
+      "Live T1 Pro end-to-end burn (blocked: CH340 bridge disconnected at QA time — needs physical USB connection)",
+      "Merge feat/mvp off the feature branch into main",
+      "Harden the admin channel (defense-in-depth: F-1 from pre-merge audit)",
+      "Post-MVP: calibration test grid for material-preset learning",
     ],
+    repos: [{ label: "laserbeakd", url: "https://github.com/mkokes/laserbeakd" }],
   },
 ];

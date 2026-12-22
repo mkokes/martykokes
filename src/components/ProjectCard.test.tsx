@@ -79,6 +79,29 @@ describe("ProjectCard", () => {
     expect(screen.getByText(`/projects/${project.slug} {"from":"home"}`)).toBeInTheDocument();
   });
 
+  it("shows a decorative sash and a screen-reader status when status is set", () => {
+    const { container } = render(
+      <MemoryRouter>
+        <ProjectCard project={{ ...project, status: "in-progress" }} from="projects" />
+      </MemoryRouter>,
+    );
+    const sash = container.querySelector(".project-sash");
+    expect(sash).toBeInTheDocument();
+    expect(sash).toHaveTextContent("In Progress");
+    expect(sash).toHaveAttribute("aria-hidden", "true");
+    // Anchored to the morphing wrapper, outside the tilting card.
+    expect(sash?.parentElement).toHaveClass("project-morph");
+    const status = container.querySelector(".sr-only");
+    expect(status).toHaveTextContent("In Progress");
+    expect(container.querySelector(".ant-card-body")).toContainElement(status as HTMLElement);
+  });
+
+  it("has no sash or screen-reader status when status is undefined", () => {
+    const { container } = renderCard();
+    expect(container.querySelector(".project-sash")).not.toBeInTheDocument();
+    expect(container.querySelector(".sr-only")).not.toBeInTheDocument();
+  });
+
   it("drifts the screenshot with scroll, unless motion is reduced", () => {
     const shot = () => screen.getByAltText(`Screenshot of ${project.name}`);
     const { unmount } = renderCard();
