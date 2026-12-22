@@ -37,10 +37,10 @@ Logo asset served by Vite: HTTP `200`, `content-type: image/svg+xml`, 1,449 byte
 
 **Screenshots:**
 
-- `C:\Users\Marty\AppData\Local\hermes\kanban\boards\martykokes\workspaces\t_180a669c\qa\screenshots\home-1440-light.png`
-- `C:\Users\Marty\AppData\Local\hermes\kanban\boards\martykokes\workspaces\t_180a669c\qa\screenshots\home-1440-dark.png`
-- `C:\Users\Marty\AppData\Local\hermes\kanban\boards\martykokes\workspaces\t_180a669c\qa\screenshots\home-now-card-1440-light.png`
-- `C:\Users\Marty\AppData\Local\hermes\kanban\boards\martykokes\workspaces\t_180a669c\qa\screenshots\home-now-card-375-light.png`
+- `t_180a669c/qa/screenshots/home-1440-light.png`
+- `t_180a669c/qa/screenshots/home-1440-dark.png`
+- `t_180a669c/qa/screenshots/home-now-card-1440-light.png`
+- `t_180a669c/qa/screenshots/home-now-card-375-light.png`
 
 ## 2. Home — "Past projects" top 3
 
@@ -54,7 +54,7 @@ Measured on `/`:
 
 - Exactly **3** cards in the Home Past-projects grid; **Marriage is absent** from Home.
 - ReceiptVault sash bounding box relative to its card wrapper: `top −14.1px`, `right −14.1px` (rotated AABB extending 14.1px past the card corner by design; 14.1 < the page's 16px gutter).
-- Screenshot: `C:\Users\Marty\AppData\Local\hermes\kanban\boards\martykokes\workspaces\t_180a669c\qa\screenshots\home-past-projects-1440-light.png`
+- Screenshot: `t_180a669c/qa/screenshots/home-past-projects-1440-light.png`
 
 ## 3. `/projects` and `/projects/receiptvault`
 
@@ -71,10 +71,10 @@ Measured on `/projects` at 1440 (identical at 375 / 768):
 - `.project-sash` count: **0** (no sash on detail, both themes).
 - Detail action buttons: `Visit site` → `https://receiptvault.martykokes.com`, `GitHub` → `https://github.com/mkokes/receiptvault-web`.
 - Screenshots:
-  - `…\qa\screenshots\projects-1440-light.png`
-  - `…\qa\screenshots\projects-1440-dark.png`
-  - `…\qa\screenshots\detail-receiptvault-1440-light.png`
-  - `…\qa\screenshots\detail-receiptvault-1440-dark.png`
+  - `t_180a669c/qa/screenshots/projects-1440-light.png`
+  - `t_180a669c/qa/screenshots/projects-1440-dark.png`
+  - `t_180a669c/qa/screenshots/detail-receiptvault-1440-light.png`
+  - `t_180a669c/qa/screenshots/detail-receiptvault-1440-dark.png`
 
 ## 4. Sash behaviour (stacking, pointer events, colour, clipping, morph)
 
@@ -103,21 +103,21 @@ All values from `getComputedStyle` / `getBoundingClientRect` in the live page:
 
 **Card → detail morph:** clicking the card body navigates to `/projects/receiptvault`. At +120 ms the detail `.project-detail` is present and the morph wrapper is still transitioning (1 `.project-sash` still travelling with the card subtree, as designed); at +1020 ms the detail page is settled (`h1 "ReceiptVault"`, cover 800×500 complete, `sashCount: 0`). No console errors or unhandled rejections during the transition. Screenshots:
 
-- mid-morph: `…\qa\screenshots\morph-mid-1440-light.png`
-- end state: `…\qa\screenshots\detail-receiptvault-1440-light-morph-end.png`
+- mid-morph: `t_180a669c/qa/screenshots/morph-mid-1440-light.png`
+- end state: `t_180a669c/qa/screenshots/detail-receiptvault-1440-light-morph-end.png`
 
 **Sash viewport close-ups (real page render incl. page gutter):**
 
-- `…\qa\screenshots\projects-viewport-receiptvault-375-light.png`
-- `…\qa\screenshots\projects-viewport-receiptvault-375-dark.png`
-- `…\qa\screenshots\projects-viewport-receiptvault-768-light.png`
-- `…\qa\screenshots\projects-viewport-receiptvault-768-dark.png`
-- `…\qa\screenshots\projects-viewport-receiptvault-1440-light.png`
-- `…\qa\screenshots\projects-viewport-receiptvault-1440-dark.png`
-- `…\qa\screenshots\projects-1440-light.png`
-- `…\qa\screenshots\projects-1440-dark.png`
-- `…\qa\screenshots\projects-card-receiptvault-1440-light.png`
-- `…\qa\screenshots\projects-card-receiptvault-1440-dark.png`
+- `t_180a669c/qa/screenshots/projects-viewport-receiptvault-375-light.png`
+- `t_180a669c/qa/screenshots/projects-viewport-receiptvault-375-dark.png`
+- `t_180a669c/qa/screenshots/projects-viewport-receiptvault-768-light.png`
+- `t_180a669c/qa/screenshots/projects-viewport-receiptvault-768-dark.png`
+- `t_180a669c/qa/screenshots/projects-viewport-receiptvault-1440-light.png`
+- `t_180a669c/qa/screenshots/projects-viewport-receiptvault-1440-dark.png`
+- `t_180a669c/qa/screenshots/projects-1440-light.png`
+- `t_180a669c/qa/screenshots/projects-1440-dark.png`
+- `t_180a669c/qa/screenshots/projects-card-receiptvault-1440-light.png`
+- `t_180a669c/qa/screenshots/projects-card-receiptvault-1440-dark.png`
 
 _Note:_ standalone element screenshots of the card are cropped to the card's own box, so the 14.1px overhang into the page gutter is cut in those crops; the viewport screenshots above show the sash complete. At 375 the sash's right edge is at x = 373.1 on a 375px viewport (still fully visible, 1.9px clear of the viewport edge).
 
@@ -138,8 +138,8 @@ Every combination measured `document.documentElement.scrollWidth === clientWidth
 
 **Screenshots (evidence):**
 
-- `…\qa\screenshots\home-375-light.png`, `home-375-dark.png`, `home-768-light.png`, `home-768-dark.png`, `home-1440-light.png`, `home-1440-dark.png`
-- `…\qa\screenshots\projects-375-light.png`, `projects-375-dark.png`, `projects-768-light.png`, `projects-768-dark.png`, `projects-1440-light.png`, `projects-1440-dark.png`
+- `t_180a669c/qa/screenshots/home-375-light.png`, `home-375-dark.png`, `home-768-light.png`, `home-768-dark.png`, `home-1440-light.png`, `home-1440-dark.png`
+- `t_180a669c/qa/screenshots/projects-375-light.png`, `projects-375-dark.png`, `projects-768-light.png`, `projects-768-dark.png`, `projects-1440-light.png`, `projects-1440-dark.png`
 
 ## 6. `prefers-reduced-motion: reduce`
 
@@ -148,7 +148,7 @@ Measured on `/projects` with Chromium emulated `prefers-reduced-motion: reduce` 
 - `.project-sash`: `transition: none`, `transition-duration: 0s`; `animation-name: none`, `animation-duration: 0s`.
 - Rest transform: `matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)` (rotate 45°).
 - Hover over the ReceiptVault card for 300 ms: transform **unchanged** — `transformStableOnHover: true`. The sash is static.
-- Screenshot: `…\qa\screenshots\reduced-motion-projects-1440-light.png`
+- Screenshot: `t_180a669c/qa/screenshots/reduced-motion-projects-1440-light.png`
 
 Control (no-preference): the sash is still static at rest (`animation-name: none`) and does not move on desktop hover either; its only transition is the 150 ms `transform` shared with the no-tilt hover fallback, guarded by the `@media (prefers-reduced-motion: reduce)` rule. No sash entrance animation.
 
@@ -157,7 +157,7 @@ Control (no-preference): the sash is still static at rest (`animation-name: none
 Measured on `/projects` at 1440 light:
 
 - **Tab order:** ReceiptVault's stretched card link receives focus after **17 Tab presses** from `body` (trail: brand → Home/About/Experience/Projects/Workflow/Tours/Contact → theme switcher → Styleguide Generator card + Visit site + GitHub → Segmentor card + Visit site → **ReceiptVault**).
-- **Focus indicator:** `outline: rgb(124, 140, 67) solid 3px; outline-offset: 1px` on the focused link, visible rect `x 923.66, y 435.84, 130.75×28`. Screenshot: `…\qa\screenshots\keyboard-focus-receiptvault-1440-light.png`
+- **Focus indicator:** `outline: rgb(124, 140, 67) solid 3px; outline-offset: 1px` on the focused link, visible rect `x 923.66, y 435.84, 130.75×28`. Screenshot: `t_180a669c/qa/screenshots/keyboard-focus-receiptvault-1440-light.png`
 - **Enter:** pressing `Enter` on the focused ReceiptVault link navigated to `http://localhost:5199/projects/receiptvault`; resulting `h1` = `"ReceiptVault"`.
 - **Accessibility tree (CDP `Accessibility.getFullAXTree`):**
   - `StaticText` node `"In Progress"` — `ignored: false` (with its `InlineTextBox` child) → the `.sr-only` status text is in the AX tree.
@@ -171,4 +171,4 @@ Measured on `/projects` at 1440 light:
 - Dev server: `vite` on port **5199** (started by the upstream implementation stage in this repo) was already running; Vite's `command-lock` plugin rejects a second dev server for the same project, so QA ran against that dev server (same repo, live source, HMR). Port listening PID 21884 was terminated at the end of QA as the task requires.
 - "Past projects" on Home shows the first 3 grid items; card component is shared between Home and `/projects`, so both were exercised.
 - Not in scope / not tested: external destinations themselves (`receiptvault.martykokes.com`, GitHub pages load), PWA/service-worker behavior (dev mode disables the SW), other routes (`/about`, `/experience`, `/workflow`, `/contact`).
-- Raw machine-readable run data: `C:\Users\Marty\AppData\Local\hermes\kanban\boards\martykokes\workspaces\t_180a669c\qa\results.json`, `results2.json`, `results3.json`.
+- Raw machine-readable run data: `t_180a669c/qa/results.json`, `results2.json`, `results3.json`.
