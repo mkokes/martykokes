@@ -45,6 +45,11 @@ function ParallaxCover({ project: p, layoutId }: { project: Project; layoutId: s
   );
 }
 
+/** Display label for each status value; the sash and the screen-reader text share it. */
+const SASH_LABELS: Record<NonNullable<Project["status"]>, string> = {
+  "in-progress": "In Progress",
+};
+
 interface Props {
   project: Project;
   /** The page the card sits on, e.g. "home" or "projects". */
@@ -54,8 +59,15 @@ interface Props {
 export default function ProjectCard({ project: p, from }: Props) {
   const ids = morphIds(from, p.slug);
   const state: ProjectLinkState = { from };
+  const sash = p.status && SASH_LABELS[p.status];
   return (
     <motion.div className="project-morph" layoutId={ids.card} transition={morphSpring}>
+      {/* Card-only decoration: inside the morphing wrapper, outside InteractiveCard so it doesn't tilt. */}
+      {sash && (
+        <div className="project-sash" aria-hidden="true">
+          {sash}
+        </div>
+      )}
       <InteractiveCard>
         <Card
           className="soft-card lift project-card"
@@ -90,6 +102,7 @@ export default function ProjectCard({ project: p, from }: Props) {
               )}
             </Space>
           )}
+          {sash && <span className="sr-only">{sash}</span>}
         </Card>
       </InteractiveCard>
     </motion.div>
