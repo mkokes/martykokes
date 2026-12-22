@@ -372,6 +372,7 @@ p.ant-typography {
 }
 
 .project-morph {
+  position: relative;
   height: 100%;
 }
 
@@ -414,6 +415,60 @@ p.ant-typography {
 .project-card .project-links {
   position: relative;
   z-index: 2;
+}
+
+/*
+ * Card sash ("In Progress"). Lives on the .project-morph wrapper: inside the morphing subtree
+ * but outside InteractiveCard (no 3D tilt) and outside .project-card (so the card's
+ * overflow: hidden and the cover's parallax clip cannot cut it off).
+ *
+ * A 20px lime band rotated 45deg across the top-right corner, clipped to a parallelogram whose
+ * ends sit flush on the card's top and right edges (the 124px box minus the 20px cuts leaves a
+ * 104px run for the label). The rotated border box reaches 14.1px past the card edge — less
+ * than .page's 16px side padding — so it never widens the document.
+ * Fill and label use the sanctioned accent pair: --color-primary with --color-on-primary
+ * (12.9:1 in both themes).
+ */
+.project-sash {
+  position: absolute;
+  top: 26.77px;
+  right: -25.23px;
+  /* Above the stretched-link::after overlay (z-index 1). Same layer as the pills and links
+     (z-index 2), earlier in the DOM, so they paint over it. */
+  z-index: 2;
+  box-sizing: border-box;
+  width: 124px;
+  height: 20px;
+  clip-path: polygon(20px 0, 0 20px, 124px 20px, 104px 0);
+  transform: rotate(45deg);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 150ms ease-out;
+}
+
+/* Follow the card's .lift hover, which only runs in the no-tilt fallback. Static otherwise. */
+.project-morph:has(> .interactive-card-static):hover .project-sash {
+  transform: translateY(-2px) rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-sash {
+    transition: none;
+  }
+
+  .project-morph:has(> .interactive-card-static):hover .project-sash {
+    transform: rotate(45deg);
+  }
 }
 
 .project-card .ant-card-body {
@@ -462,6 +517,17 @@ p.ant-typography {
 
 .now-head .icon-badge {
   flex: none;
+}
+
+/* Project logo in place of the generic icon badge; the border frames the dark tile. */
+.now-logo {
+  display: block;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  object-fit: contain;
 }
 
 .now-progress {
