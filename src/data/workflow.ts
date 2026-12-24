@@ -26,7 +26,7 @@ export const workflowWikiNote =
  * what the dashed edges mean.
  */
 export const tailnetDiagramProse =
-  "Nothing is exposed to the internet. The phone runs the Hermes web client and reaches the workstation over the Tailscale tailnet — WireGuard, over HTTPS. The workstation runs the gateway and all eight agent profiles. Cloud models are called on OpenRouter; OpenRouter broadcasts a copy of every call to Langfuse for traces and cost. Local inference runs through a loopback LiteLLM tap on the workstation in front of the model server — llama.cpp serving Qwen 2.5 7B — which sends its own trace copy to Langfuse, tagged with the calling agent. Each specialist bot routes with an OpenRouter primary and an in-router model fallback, then a Nous Portal model if OpenRouter itself fails; Sideshow runs local llama.cpp first, then the same Nous fallback. Dashed lines are copies of a call, not calls of their own.";
+  "Nothing is exposed to the internet. The phone runs the Hermes web client and reaches the workstation over the Tailscale tailnet — WireGuard, over HTTPS. The workstation runs the gateway and all eight agent profiles. Cloud models are called on OpenRouter; OpenRouter broadcasts a copy of every call to Langfuse for traces and cost. Local inference runs through a loopback LiteLLM tap on the workstation in front of the model server — llama.cpp serving Qwen 2.5 7B — which sends its own trace copy to Langfuse, tagged with the calling agent. Each specialist bot routes with an OpenRouter primary and an in-router model fallback, then falls to a Nous Portal model if OpenRouter itself fails (that fallback call is not traced); Sideshow runs local llama.cpp first, then the same Nous fallback. Dashed lines are copies of a call, not calls of their own.";
 
 /** One line under the drawing. The paragraph above it carries the full explanation. */
 export const tailnetDiagramCaption =
@@ -228,7 +228,7 @@ export const decisions: Decision[] = [
   },
   {
     title: "Traces, not guesswork",
-    text: "OpenRouter's Broadcast ships every cloud model call to Langfuse — no code changes, no per-agent wiring, and the request's user tag names the agent on each trace. Local model calls reach Langfuse through the LiteLLM tap in front of llama.cpp, tagged by the calling profile's key. Each turn leaves a trace with latency, tokens and cost, so a bad week shows up in a chart instead of a hunch.",
+    text: "OpenRouter's Broadcast ships every cloud model call to Langfuse — no code changes, no per-agent wiring, and the request's user tag names the agent on each trace. Local model calls reach Langfuse through the LiteLLM tap in front of llama.cpp, tagged by the calling profile's key. Each traced turn carries latency, tokens and cost (a Nous Portal fallback call is not traced), so a bad week shows up in a chart instead of a hunch.",
   },
 ];
 
