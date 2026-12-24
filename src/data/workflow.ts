@@ -26,11 +26,11 @@ export const workflowWikiNote =
  * what the dashed edges mean.
  */
 export const tailnetDiagramProse =
-  "Nothing is exposed to the internet. The phone runs the Hermes web client and reaches the workstation over the Tailscale tailnet — WireGuard, over HTTPS. The workstation runs the gateway and all eight agent profiles. It asks the model server for local inference, llama.cpp serving Qwen 2.5 7B, and calls OpenRouter on the internet for cloud models. OpenRouter broadcasts a copy of every call to Langfuse for traces and cost, so the tracing covers the whole fleet without a line of per-agent wiring. Dashed lines are copies of a call, not calls of their own.";
+  "Nothing is exposed to the internet. The phone runs the Hermes web client and reaches the workstation over the Tailscale tailnet — WireGuard, over HTTPS. The workstation runs the gateway and all eight agent profiles. Cloud models are called on OpenRouter; OpenRouter broadcasts a copy of every call to Langfuse for traces and cost. Local inference runs through a loopback LiteLLM tap on the workstation in front of the model server — llama.cpp serving Qwen 2.5 7B — which sends its own trace copy to Langfuse, tagged with the calling agent. Each specialist bot routes with an OpenRouter primary and an in-router model fallback, then a Nous Portal model if OpenRouter itself fails; Sideshow runs local llama.cpp first, then the same Nous fallback. Dashed lines are copies of a call, not calls of their own.";
 
 /** One line under the drawing. The paragraph above it carries the full explanation. */
 export const tailnetDiagramCaption =
-  "Only the workstation leaves the tailnet, and only for model calls — the dashed line is the copy of each call sent to Langfuse.";
+  "Only the workstation leaves the tailnet, and only for model calls — dashed lines are copies of calls sent to Langfuse, not requests of their own.";
 
 export interface CrewMember {
   name: string;
@@ -53,7 +53,7 @@ export const crew: CrewMember[] = [
   {
     name: "Rubber Ducky",
     role: "Planner",
-    model: "DeepSeek V4 Pro",
+    model: "Gemini 4 Neon",
     avatar: rubberDuckyAvatar,
     description:
       "Turns a half-formed idea into a spec and a sliced backlog, and argues with me until the scope is sharp.",
@@ -69,7 +69,7 @@ export const crew: CrewMember[] = [
   {
     name: "Cody",
     role: "Implementer",
-    model: "DeepSeek V4 Pro",
+    model: "Gemini 4 Hydrogen",
     avatar: codyAvatar,
     description:
       "Writes the code and the tests, opens the pull request, and hands off with proof it runs.",
@@ -211,24 +211,24 @@ export interface Decision {
 
 export const decisions: Decision[] = [
   {
-    title: "Different families write, test and audit",
-    text: "Cody, Mantis and Rev used to share one model family — which meant they shared blind spots. Now three different architectures touch the same code, so a defect that reads as fine to the writer looks wrong to the auditor.",
+    title: "Writer and auditor run different labs",
+    text: "Cody builds on Google's Gemini 4 Hydrogen and Mantis QAs on the cheaper Gemini 3.8 Flash; Rev audits the diff on Z.ai's GLM 5.4 — a different lab from the one that wrote the code, so a defect that reads as fine to the writer looks wrong to the auditor.",
   },
   {
     title: "Cost is budgeted by role",
-    text: "The models that take the most turns are the cheap ones; only the audit's short verdicts touch a frontier model. A full feature — spec, design, build, QA, audit — costs cents, not dollars, and a bad week is visible in one balance.",
+    text: "The models that take the most turns are the cheap ones: DeepSeek V4.1 Flash for the orchestrator and research, Gemini 3.8 Flash for QA. The design, build and planning turns run on Gemini 4 (Hydrogen and Neon), and only the audit's short verdicts touch GLM 5.4. Per turn that runs from about a tenth of a cent to a few cents — and a bad week shows up in one balance.",
   },
   {
     title: "The cheap work runs at home",
-    text: "Scheduled jobs and summarisation run on the dedicated GPU server (llama.cpp) over Tailscale, first — falling back to local Ollama and only touching cloud models when both are busy.",
+    text: "Scheduled jobs and summarisation run on the dedicated GPU server (llama.cpp, Qwen 2.5 7B) first, reached through a loopback LiteLLM tap that traces each call; when it is unavailable the work falls back to a cloud model.",
   },
   {
     title: "Failover is part of the design",
-    text: "Every agent runs a three-hop chain: OpenRouter cloud primary, then the llama.cpp server over Tailscale, then local Ollama — qwen3.5:9b for every profile, qwen2.5-coder:7b for Cody, with Sideshow running that chain in reverse. If a provider fails — or the balance runs out — the turn degrades to slow, not dead.",
+    text: "Each specialist runs two layers of fallback: every OpenRouter request carries an alternate model in the same call (a Google model can drop to GLM 5.4 or DeepSeek V4 Pro), and if OpenRouter itself fails the turn falls to DeepSeek V4.1 Flash on the Nous Portal. Sideshow inverts it: the local llama.cpp server first, then Nous. If a provider fails — or the balance runs out — the turn degrades to slower, not dead.",
   },
   {
     title: "Traces, not guesswork",
-    text: "OpenRouter's Broadcast ships every model call to Langfuse — no code changes, no per-agent wiring, which is why nothing about tracing shows up in the crew's own config. Each turn leaves a trace with latency, tokens and cost, so a bad week shows up in a chart instead of a hunch.",
+    text: "OpenRouter's Broadcast ships every cloud model call to Langfuse — no code changes, no per-agent wiring, and the request's user tag names the agent on each trace. Local model calls reach Langfuse through the LiteLLM tap in front of llama.cpp, tagged by the calling profile's key. Each turn leaves a trace with latency, tokens and cost, so a bad week shows up in a chart instead of a hunch.",
   },
 ];
 
